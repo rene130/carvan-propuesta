@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta de diseño – Carvan</title>
+<meta name="description" content="Fabricamos e instalamos enganches americanos, carros de arrastre, bumpers 4x4, tapas pick-up y accesorios off road. Fabricación a medida, envíos a todo Chile y atención a empresas y minería.">
+<meta name="keywords" content="enganche americano, carro de arrastre, bumper 4x4, tapa pick up, portabicicletas, accesorios off road, Chile">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carvan | Equipamiento para tu vehículo, fabricado en Chile">
+<meta property="og:description" content="Enganches, carros de arrastre, bumpers y accesorios 4x4. Fabricación a medida e instalación profesional.">
+<meta property="og:url" content="https://www.carvan.cl/">
+<meta property="og:locale" content="es_CL">
+<meta name="theme-color" content="#111214">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- SEO: datos estructurados para Google -->
+<style>
+:root{
+  --ink:#111214; --ink-2:#1b1d21; --ink-3:#2a2d33;
+  --yellow:#FFC20E; --yellow-d:#E0A800;
+  --paper:#F5F3EE; --white:#fff; --muted:#6b6f78; --line:#e3e0d8;
+  --radius:14px;
+  --head:"Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.h{font-family:var(--head);text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;transition:.15s}
+.btn-y{background:var(--yellow);color:var(--ink)} .btn-y:hover{background:var(--yellow-d)}
+.btn-o{border:2px solid currentColor} .btn-o:hover{background:rgba(255,255,255,.08)}
+.btn-d{background:var(--ink);color:#fff} .btn-d:hover{background:var(--ink-3)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow-d)}
+
+/* Barra superior */
+.topbar{background:var(--yellow);color:var(--ink);font-size:13px;font-weight:600}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding:8px 20px;flex-wrap:wrap}
+.topbar span{white-space:nowrap}
+@media(max-width:700px){.topbar span:not(:first-child){display:none}.topbar .wrap{justify-content:center}}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;border-bottom:1px solid #000}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:42px;width:auto}
+.logo .txt{font-family:var(--head);font-weight:800;font-size:30px;color:var(--yellow);letter-spacing:.04em}
+.menu{display:flex;gap:26px;font-weight:600;font-size:14px}
+.menu a{opacity:.85} .menu a:hover{opacity:1;color:var(--yellow)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.cart-btn{position:relative;width:44px;height:44px;border-radius:50%;background:var(--ink-3);display:grid;place-items:center}
+.cart-btn b{position:absolute;top:-4px;right:-4px;background:var(--yellow);color:var(--ink);font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center}
+.burger{display:none;width:44px;height:44px;border-radius:50%;background:var(--yellow);place-items:center}.burger svg{stroke:#111214}
+@media(max-width:900px){.menu{display:none}.burger{display:grid}.nav-r .btn{display:none}}
+.mobile-menu{display:none;background:var(--ink-2);padding:10px 20px 20px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 0;border-bottom:1px solid var(--ink-3);color:#fff;font-weight:600}
+
+/* Hero */
+.hero{background:radial-gradient(1200px 500px at 80% 0%,#2b2a22 0%,var(--ink) 60%);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p.lead{font-size:18px;opacity:.85;margin:20px 0 30px;max-width:540px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .stats{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+.hero .stats div{font-size:13px;opacity:.75}
+.hero .stats strong{display:block;font-family:var(--head);font-size:34px;color:var(--yellow);opacity:1}
+.hero-art{position:relative;aspect-ratio:1/1;border-radius:24px;background:linear-gradient(135deg,#25272c,#15161a);border:1px solid #2f3238;display:grid;place-items:center}
+.hero-art .badge{position:absolute;left:-14px;bottom:30px;background:var(--yellow);color:var(--ink);padding:14px 18px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.stripes{position:absolute;right:0;top:0;width:180px;height:100%;background:repeating-linear-gradient(-45deg,transparent 0 18px,rgba(255,194,14,.06) 18px 36px)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.hero-art{aspect-ratio:4/3;margin-top:10px}.hero-art .badge{left:10px;bottom:10px;font-size:12px}}
+
+/* Buscador por vehículo */
+.finder{margin-top:-38px;position:relative;z-index:5}
+.finder .box{background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.12);padding:22px;display:grid;grid-template-columns:auto 1fr 1fr 1fr auto;gap:12px;align-items:center}
+.finder .box .h{font-size:22px}
+.finder select{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:inherit}
+.finder-result{margin-top:12px;font-size:14px;color:var(--muted);min-height:20px}
+@media(max-width:900px){.finder .box{grid-template-columns:1fr 1fr!important}.finder .box .h,.finder .box button,#fBrand,#fNeed{grid-column:1/-1}}
+
+section{padding:80px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(34px,5vw,52px);font-weight:800}
+.sec-head p{color:var(--muted);max-width:460px}
+
+/* Categorías */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{background:var(--ink);color:#fff;border-radius:var(--radius);padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:.2s}
+.cat:hover{transform:translateY(-4px)}
+.cat svg{width:70px;height:70px;color:var(--yellow)}
+.cat h3{font-size:26px}
+.cat span{font-size:13px;opacity:.7}
+.cat.y{background:var(--yellow);color:var(--ink)} .cat.y svg{color:var(--ink)}
+@media(max-width:900px){.cats{grid-template-columns:1fr 1fr}.cat h3{font-size:18px}.cat{padding:18px;min-height:170px}}
+
+/* Tienda */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{flex:1;min-width:200px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.2s}
+.card:hover{box-shadow:0 14px 34px rgba(0,0,0,.08);transform:translateY(-3px)}
+.card .img{aspect-ratio:4/3;background:linear-gradient(160deg,#f0ede5,#e4e0d5);display:grid;place-items:center;position:relative}
+.card .img svg{width:46%;height:auto;color:var(--ink)}
+.card .img.ph{background:#fff}
+.card .img.ph img,.pd .img.ph img{width:100%;height:100%;object-fit:contain;padding:12px}
+.ci .th img{width:100%;height:100%;object-fit:contain}
+.old{text-decoration:line-through;color:#aaa;font-weight:500;font-size:12px;margin-left:6px}
+.price.on{color:var(--ink);font-size:16px}
+.price small{font-weight:500;color:var(--muted);font-size:11px}
+.post .cover img{width:100%;height:100%;object-fit:contain;background:#fff;padding:10px}
+.brands img{height:44px;width:auto;filter:grayscale(1);opacity:.75;transition:.2s}
+.brands img:hover{filter:none;opacity:1}
+.brands .bl{padding:12px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center}
+.hero-art img{width:88%;height:auto;border-radius:16px;background:#fff;padding:14px}
+.card .img,.pd .img,.ci .th,.post .cover,.hero-art{position:relative;overflow:hidden}
+svg.ill{position:absolute;inset:0;width:100%!important;height:100%!important;color:inherit}
+img.real{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;padding:12px;opacity:0;transition:opacity .3s}
+img.real.ok{opacity:1;background:#fff}
+.hero-art svg.ill{position:relative;width:88%!important;height:auto!important;aspect-ratio:4/3;border-radius:16px}
+.hero-art img.real{inset:6%;width:88%!important;height:auto!important;border-radius:16px}
+.card .lbl{z-index:2}
+.card .lbl{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--yellow);font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;text-transform:uppercase}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .cat-n{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-family:var(--body);text-transform:none;font-size:15px;font-weight:700;line-height:1.3}
+.card .price{font-weight:700;font-size:14px;color:var(--muted);margin-top:auto}
+.card .acts{display:flex;gap:8px;margin-top:8px}
+.card .acts button{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:700}
+.add{background:var(--yellow)} .add:hover{background:var(--yellow-d)}
+.see{background:var(--paper)}
+
+/* Por qué */
+.why{background:var(--ink);color:#fff}
+.why .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.why .it{border-top:3px solid var(--yellow);padding-top:18px}
+.why .it h3{font-size:24px;margin-bottom:8px}
+.why .it p{opacity:.75;font-size:15px}
+@media(max-width:900px){.why .grid4{grid-template-columns:1fr 1fr}}
+
+/* Fabricación a medida */
+.custom{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.custom .panel{background:var(--yellow);border-radius:24px;padding:40px}
+.custom .panel h2{font-size:48px;margin-bottom:14px}
+.steps{display:grid;gap:14px}
+.step{display:flex;gap:16px;background:#fff;border-radius:14px;padding:18px;border:1px solid var(--line)}
+.step b{font-family:var(--head);font-size:34px;color:var(--yellow-d);line-height:1}
+.step h4{font-size:16px;margin-bottom:2px}
+.step p{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.custom{grid-template-columns:1fr}}
+
+/* Empresas */
+.biz{background:linear-gradient(120deg,#1b1d21,#111214);color:#fff;border-radius:24px;padding:50px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.biz ul{list-style:none;display:grid;gap:10px;margin:20px 0 26px}
+.biz li::before{content:"■ ";color:var(--yellow)}
+@media(max-width:900px){.biz{grid-template-columns:1fr;padding:30px}}
+
+/* Marcas */
+.brands{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.brands span{padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px;color:#444}
+
+/* Blog */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.post{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:.2s}
+.post:hover{transform:translateY(-3px)}
+.post .cover{height:150px;background:var(--ink);display:grid;place-items:center;position:relative}
+.post .cover svg{width:64px;height:64px;color:var(--yellow)}
+.post .b{padding:18px}
+.post .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+.post h3{font-family:var(--body);text-transform:none;font-size:18px;line-height:1.3;margin-bottom:8px}
+.post p{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.posts{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--yellow-d);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px;color:var(--muted)}
+
+/* Contacto */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.contact form{background:#fff;border-radius:18px;padding:28px;border:1px solid var(--line);display:grid;gap:12px}
+.contact input,.contact textarea,.contact select{padding:13px;border-radius:10px;border:1px solid var(--line);font:inherit;background:var(--paper)}
+.cinfo{display:grid;gap:14px;align-content:start}
+.cinfo a{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.cinfo a i{width:44px;height:44px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-style:normal;font-size:20px;flex:none}
+.cinfo small{display:block;color:var(--muted);font-size:12px}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#bbb;padding:60px 0 30px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-bottom:40px}
+footer h5{color:#fff;font-size:14px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+footer a{display:block;padding:4px 0} footer a:hover{color:var(--yellow)}
+footer .pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+footer .pay span{background:var(--ink-3);padding:6px 10px;border-radius:6px;font-size:12px;color:#ddd}
+footer .bottom{border-top:1px solid var(--ink-3);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr}}
+
+/* Drawer carro */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:90}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:100;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .dh{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer .dh h3{font-size:28px}
+.drawer .items{flex:1;overflow:auto;padding:10px 20px}
+.ci{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci .th{width:60px;height:60px;border-radius:10px;background:var(--paper);display:grid;place-items:center;flex:none}
+.ci .th svg{width:36px}
+.ci .n{flex:1;font-size:14px;font-weight:600}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--paper);font-weight:700}
+.drawer .df{padding:20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.drawer .df input,.drawer .df select{padding:12px;border-radius:10px;border:1px solid var(--line);font:inherit}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:20px}
+.modal.on{display:grid}
+.modal .mbox{background:#fff;border-radius:20px;max-width:860px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.modal .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:var(--paper);font-size:20px;z-index:2}
+.pd{display:grid;grid-template-columns:1fr 1fr}
+.pd .img{background:linear-gradient(160deg,#f0ede5,#e4e0d5);display:grid;place-items:center;min-height:320px}
+.pd .img svg{width:55%}
+.pd .img.ph{background:#fff}
+.pd .info{padding:32px;display:grid;gap:12px;align-content:start}
+.pd h2{font-size:38px}
+.pd ul{padding-left:18px;color:#444;font-size:14px;display:grid;gap:4px}
+@media(max-width:700px){.pd{grid-template-columns:1fr}}
+.article{padding:40px;max-width:760px;margin:0 auto}
+.article h2{font-size:42px;margin:6px 0 16px}
+.article h3{font-size:26px;margin:24px 0 8px}
+.article p,.article li{color:#333;margin-bottom:10px}
+.article ul{padding-left:20px}
+.article .cta{background:var(--yellow);border-radius:14px;padding:20px;margin-top:24px}
+
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:80;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.25s;z-index:120}
+.toast.on{transform:translateX(-50%)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:900px){.steps3{grid-template-columns:1fr}}
+.trust2{list-style:none;padding:12px 14px!important;background:var(--paper);border-radius:12px;display:grid;gap:6px;font-size:14px}
+.drawer{overflow-y:auto}.drawer .items{flex:none}.df .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- Íconos SVG reutilizables -->
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="i-hitch" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="42" width="44" height="16" rx="3"/><path d="M52 50h18"/><circle cx="80" cy="44" r="10" fill="currentColor"/><path d="M80 54v14"/><path d="M20 42v-10M40 42v-10"/></g></symbol>
+  <symbol id="i-trailer" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="30" width="62" height="32" rx="3"/><path d="M76 54h18"/><circle cx="40" cy="70" r="9" fill="currentColor"/><path d="M14 62h62"/></g></symbol>
+  <symbol id="i-bumper" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 46h84v14H8z"/><path d="M22 46l8-16h40l8 16"/><circle cx="28" cy="53" r="2.5" fill="currentColor"/><circle cx="72" cy="53" r="2.5" fill="currentColor"/><path d="M44 60v10h12V60"/></g></symbol>
+  <symbol id="i-cover" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 60V46l14-14h22l6 14h46v14z"/><path d="M48 46h46"/><path d="M60 46v-6h34v6"/><circle cx="24" cy="64" r="8" fill="currentColor"/><circle cx="76" cy="64" r="8" fill="currentColor"/></g></symbol>
+  <symbol id="i-bike" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="62" r="14"/><circle cx="76" cy="62" r="14"/><path d="M24 62l16-26h22l14 26M40 36l12 26h-28M58 28h10"/></g></symbol>
+  <symbol id="i-tire" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="16"/><path d="M50 12v12M50 76v12M12 50h12M76 50h12M23 23l8 8M69 69l8 8M77 23l-8 8M31 69l-8 8"/></g></symbol>
+  <symbol id="i-lift" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 10v14M50 76v14"/><path d="M36 24h28M36 76h28"/><path d="M40 30l20 6-20 6 20 6-20 6 20 6-20 6"/></g></symbol>
+  <symbol id="i-rack" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 66h84"/><path d="M20 66V34h60v32"/><path d="M20 46h60M40 34v32M60 34v32"/></g></symbol>
+  <symbol id="i-tent" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 74L50 22l40 52z"/><path d="M50 22v52M40 74l10-16 10 16"/></g></symbol>
+  <symbol id="i-mine" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 20h40v16H30z"/><path d="M50 36v52"/><path d="M38 28h24"/><path d="M26 20l-8-8M74 20l8-8M50 20V8"/></g></symbol>
+  <symbol id="i-audio" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="12" width="56" height="76" rx="8"/><circle cx="50" cy="60" r="16"/><circle cx="50" cy="30" r="6"/></g></symbol>
+ </defs>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#e6e1d6"/></linearGradient>
+  <g id="ground"><rect width="400" height="300" fill="url(#sky)"/><rect y="232" width="400" height="68" fill="#d4cfc3"/><path d="M0 234h400" stroke="#bdb6a6" stroke-width="3"/><ellipse cx="200" cy="236" rx="170" ry="8" fill="#000" opacity=".08"/></g>
+  <g id="wheel-l"><circle r="28" fill="#15171a"/><circle r="19" fill="#2b2f36"/><circle r="12" fill="#a9b0b8"/><circle r="4" fill="#4a5059"/></g>
+  <g id="pickup">
+   <path d="M38 208V170q0-8 8-10l26-4 40-42q6-6 14-6h64q8 0 10 8l10 44h146q8 0 8 8v40z" style="fill:var(--body,#3b4250)"/>
+   <path d="M120 120h56l8 38H90z" fill="#a9c7da"/><path d="M180 120h0" />
+   <path d="M136 122v36" stroke="#3b4250" stroke-width="5"/>
+   <path d="M196 158h0v50" stroke="#2a2f38" stroke-width="2"/>
+   <rect x="38" y="190" width="324" height="10" fill="#000" opacity=".12"/>
+   <path d="M62 208a40 40 0 0 1 80 0z" fill="#1b1e23"/><path d="M258 208a40 40 0 0 1 80 0z" fill="#1b1e23"/>
+   <use href="#wheel-l" x="102" y="210"/><use href="#wheel-l" x="298" y="210"/>
+   <rect x="40" y="168" width="12" height="8" rx="2" fill="#fff4c2"/><rect x="354" y="166" width="8" height="14" rx="2" fill="#e53935"/>
+   <rect x="210" y="166" width="140" height="5" fill="#FFC20E"/>
+  </g>
+
+  <!-- CARROS -->
+  <symbol id="x-carros" viewBox="0 0 400 300"><use href="#ground"/>
+   <rect x="60" y="104" width="230" height="104" rx="10" fill="#2b2f36"/>
+   <rect x="72" y="116" width="206" height="26" rx="5" fill="#3a404a"/>
+   <rect x="60" y="162" width="230" height="9" fill="#FFC20E"/>
+   <rect x="60" y="198" width="230" height="12" fill="#15171a"/>
+   <rect x="64" y="176" width="9" height="16" rx="2" fill="#e53935"/>
+   <path d="M290 202l78-6" stroke="#15171a" stroke-width="9" stroke-linecap="round"/>
+   <path d="M290 186l78 10" stroke="#15171a" stroke-width="6" stroke-linecap="round"/>
+   <circle cx="372" cy="195" r="9" fill="#FFC20E"/>
+   <rect x="338" y="198" width="6" height="34" fill="#4a5059"/><circle cx="341" cy="232" r="5" fill="#15171a"/>
+   <path d="M140 210a36 36 0 0 1 72 0z" fill="#15171a"/><use href="#wheel-l" x="176" y="212"/>
+   <text x="200" y="272" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#8a8476" letter-spacing="2">FOTO REFERENCIAL</text>
+  </symbol>
+
+  <!-- ENGANCHES -->
+  <symbol id="x-enganches" viewBox="0 0 400 300"><use href="#ground"/>
+   <path d="M0 80h170q30 0 40 30l20 60v38H0z" fill="#4a5059"/>
+   <path d="M40 92h110q20 0 28 22l10 30H40z" fill="#a9c7da"/>
+   <rect x="196" y="150" width="30" height="16" rx="3" fill="#e53935"/>
+   <rect x="0" y="182" width="236" height="28" rx="6" fill="#2b2f36"/>
+   <path d="M40 208a46 46 0 0 1 92 0z" fill="#1b1e23"/><use href="#wheel-l" x="86" y="214"/>
+   <rect x="200" y="208" width="44" height="22" rx="3" fill="#15171a"/>
+   <rect x="240" y="212" width="74" height="16" rx="3" fill="#2b2f36"/>
+   <circle cx="232" cy="219" r="4" fill="#a9b0b8"/>
+   <rect x="300" y="196" width="22" height="20" rx="3" fill="#2b2f36"/>
+   <circle cx="311" cy="180" r="18" fill="#cfd5db"/><circle cx="305" cy="174" r="6" fill="#fff" opacity=".7"/>
+   <path d="M210 230q10 18 34 14" stroke="#15171a" stroke-width="4" fill="none"/><rect x="242" y="236" width="18" height="14" rx="3" fill="#FFC20E"/>
+   <text x="200" y="272" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#8a8476" letter-spacing="2">FOTO REFERENCIAL</text>
+  </symbol>
+
+  <!-- TAPAS PICK-UP -->
+  <symbol id="x-pickup" viewBox="0 0 400 300"><use href="#ground"/>
+   <use href="#pickup" style="--body:#7d8a99"/>
+   <rect x="200" y="150" width="160" height="12" rx="3" fill="#1b1e23"/>
+   <path d="M210 152h140" stroke="#3a404a" stroke-width="2" stroke-dasharray="40 6"/>
+   <text x="200" y="272" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#8a8476" letter-spacing="2">FOTO REFERENCIAL</text>
+  </symbol>
+
+  <!-- BARRAS ANTIVUELCO -->
+  <symbol id="x-barras" viewBox="0 0 400 300"><use href="#ground"/>
+   <use href="#pickup" style="--body:#c9ced4"/>
+   <path d="M214 160l14-44h72l14 44" stroke="#15171a" stroke-width="9" fill="none" stroke-linejoin="round"/>
+   <path d="M228 116l-12 44M300 116l12 44" stroke="#3a404a" stroke-width="3"/>
+   <rect x="238" y="108" width="52" height="10" rx="3" fill="#FFC20E"/>
+   <text x="200" y="272" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#8a8476" letter-spacing="2">FOTO REFERENCIAL</text>
+  </symbol>
+
+  <!-- OFF ROAD: bumpers + porta rueda -->
+  <symbol id="x-offroad" viewBox="0 0 400 300"><use href="#ground"/>
+   <use href="#pickup" style="--body:#556b4f"/>
+   <rect x="20" y="172" width="36" height="32" rx="4" fill="#15171a"/><rect x="26" y="180" width="18" height="14" rx="2" fill="#3a404a"/>
+   <rect x="30" y="160" width="20" height="10" rx="2" fill="#FFC20E"/>
+   <rect x="356" y="176" width="30" height="26" rx="4" fill="#15171a"/>
+   <path d="M372 176v-52" stroke="#15171a" stroke-width="7"/>
+   <circle cx="372" cy="128" r="30" fill="#15171a"/><circle cx="372" cy="128" r="16" fill="#a9b0b8"/>
+   <path d="M172 112h40" stroke="#15171a" stroke-width="6"/>
+   <text x="200" y="272" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#8a8476" letter-spacing="2">FOTO REFERENCIAL</text>
+  </symbol>
+
+  <!-- PORTABICICLETAS -->
+  <symbol id="x-bicis" viewBox="0 0 400 300"><use href="#ground"/>
+   <path d="M0 96h150q26 0 36 24l16 50v38H0z" fill="#2d4f7c"/>
+   <path d="M30 108h112q14 0 20 16l10 26H30z" fill="#a9c7da"/>
+   <rect x="0" y="180" width="206" height="28" rx="6" fill="#1b1e23"/>
+   <path d="M30 208a44 44 0 0 1 88 0z" fill="#15171a"/><use href="#wheel-l" x="74" y="214"/>
+   <rect x="200" y="196" width="60" height="12" rx="3" fill="#15171a"/><path d="M252 202v-80" stroke="#15171a" stroke-width="8"/>
+   <path d="M236 130h90M236 150h90" stroke="#3a404a" stroke-width="5"/>
+   <g fill="none" stroke-width="5" stroke-linecap="round">
+    <g stroke="#FFC20E"><circle cx="262" cy="176" r="26"/><circle cx="352" cy="176" r="26"/><path d="M262 176l26-40h38l26 40M288 136l20 40h-46M320 126h12"/></g>
+    <g stroke="#e53935" transform="translate(-18 -22)"><circle cx="262" cy="176" r="26" opacity=".85"/><circle cx="352" cy="176" r="26" opacity=".85"/><path d="M262 176l26-40h38l26 40M288 136l20 40h-46" opacity=".85"/></g>
+   </g>
+   <text x="200" y="272" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#8a8476" letter-spacing="2">FOTO REFERENCIAL</text>
+  </symbol>
+
+  <!-- LLANTAS Y NEUMÁTICOS -->
+  <symbol id="x-ruedas" viewBox="0 0 400 300"><use href="#ground"/>
+   <circle cx="200" cy="140" r="112" fill="#15171a"/>
+   <circle cx="200" cy="140" r="102" fill="none" stroke="#2b2f36" stroke-width="16" stroke-dasharray="14 9"/>
+   <circle cx="200" cy="140" r="64" fill="#a9b0b8"/><circle cx="200" cy="140" r="56" fill="#cfd5db"/>
+   <g stroke="#8a929b" stroke-width="12" stroke-linecap="round"><path d="M200 92v30M200 158v30M152 140h30M218 140h30M166 106l20 20M214 154l20 20M234 106l-20 20M186 154l-20 20"/></g>
+   <circle cx="200" cy="140" r="16" fill="#4a5059"/><circle cx="200" cy="140" r="6" fill="#FFC20E"/>
+  </symbol>
+
+  <!-- MINERÍA -->
+  <symbol id="x-mineria" viewBox="0 0 400 300"><use href="#ground"/>
+   <use href="#pickup" style="--body:#f2f2f0"/>
+   <rect x="140" y="98" width="26" height="12" rx="3" fill="#ff8a00"/>
+   <path d="M352 160V34" stroke="#15171a" stroke-width="4"/>
+   <path d="M352 34l-46 14 46 14z" fill="#ff8a00"/><circle cx="352" cy="32" r="6" fill="#ff8a00"/>
+   <rect x="20" y="172" width="34" height="28" rx="3" fill="#15171a"/>
+   <path d="M60 182h290" stroke="#FFC20E" stroke-width="6" stroke-dasharray="18 10"/>
+   <text x="200" y="272" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#8a8476" letter-spacing="2">FOTO REFERENCIAL</text>
+  </symbol>
+ </defs>
+</svg>
+
+<div style="background:#111214;color:#FFC20E;text-align:center;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:8px 14px;border-bottom:1px solid #333">PROPUESTA DE DISEÑO para Carvan · No es el sitio oficial (www.carvan.cl) · Preparada por René Cazenave – BlindaMax</div>
+<div class="topbar"><div class="wrap">
+  <span>🚚 Envíos a todo Chile</span>
+  <span>🔧 Fabricación a medida e instalación profesional</span>
+  <span>📞 Ventas +56 9 7762 8636</span>
+</div></div>
+
+<header class="site">
+ <div class="wrap nav">
+  <a href="#inicio" class="logo" aria-label="Carvan inicio">
+   <img src="https://carvan.cl/wp-content/uploads/2025/06/cropped-LOGO-CARVAN-Amarillo_20250522_101600_0000.png" alt="Carvan" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+   <span class="txt" style="display:none">CARVAN</span>
+  </a>
+  <nav class="menu" aria-label="Principal">
+   <a href="#tienda">Tienda</a>
+   <a href="#a-medida">Fabricación a medida</a>
+   <a href="#empresas">Empresas y minería</a>
+   <a href="#blog">Blog</a>
+   <a href="#nosotros">Nosotros</a>
+   <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="nav-r">
+   <a class="btn btn-y" href="#contacto">Cotizar</a>
+   <button class="cart-btn" onclick="openCart()" aria-label="Ver carro">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+    <b id="cartCount">0</b>
+   </button>
+   <button class="burger" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menú">
+    <svg width="22" height="22" viewBox="0 0 24 24" stroke="#111214" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+   </button>
+  </div>
+ </div>
+ <div class="mobile-menu" id="mm" onclick="this.classList.remove('open')">
+  <a href="#tienda">Tienda</a><a href="#a-medida">Fabricación a medida</a><a href="#empresas">Empresas y minería</a><a href="#blog">Blog</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+ </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio" style="padding:0">
+ <div class="stripes"></div>
+ <div class="wrap">
+  <div>
+   <span class="tag" style="color:var(--yellow)">Metalúrgica · Equipamiento · Off road</span>
+   <h1>Equipa tu vehículo<br>para <em>trabajar</em><br>y para <em>salir</em></h1>
+   <p class="lead">Enganches y carros de arrastre fabricados en nuestro taller de Santiago. Tapas, barras y pisaderas instaladas ahí mismo.</p>
+   <div class="ctas">
+    <a class="btn btn-y" href="#tienda">Comprar para mi vehículo →</a>
+    <a class="btn btn-o" href="#contacto">Cotizar</a>
+   </div>
+   <div class="stats">
+    <div><strong>Instalación</strong>incluida en la RM</div>
+    <div><strong>6 meses</strong>de garantía legal</div>
+    <div><strong>Pago</strong>en línea</div>
+   </div>
+  </div>
+  <div class="hero-art">
+   <svg class="ill" viewBox="0 0 400 300"><use href="#x-carros"/></svg><img class="real" src="https://carvan.cl/wp-content/uploads/2025/07/MODELO-COT-1800-4.png" alt="Carro porta equipaje Carvan modelo COT-1800" onload="this.classList.add('ok')" onerror="this.remove()">
+   <div class="badge">✔ Gestión de patente y revisión técnica incluida*</div>
+  </div>
+ </div>
+</section>
+
+<!-- BUSCADOR POR VEHÍCULO -->
+<div class="wrap finder">
+ <div class="box" style="grid-template-columns:auto 1fr 1.2fr 100px 1fr auto">
+  <div class="h">¿Qué le sirve<br>a mi vehículo?</div>
+  <select id="fBrand" aria-label="Marca" onchange="fillModels()"><option value="">Marca</option></select>
+  <input id="fModel" list="fModels" placeholder="Modelo (ej: Hilux)" aria-label="Modelo" autocomplete="off" style="width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:inherit;min-width:0">
+  <datalist id="fModels"></datalist>
+  <input id="fYear" type="number" min="1980" max="2030" inputmode="numeric" placeholder="Año" aria-label="Año" style="width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:inherit;min-width:0">
+  <select id="fNeed" aria-label="Qué necesitas"><option value="">Todo</option><option value="enganches">Enganche</option><option value="pickup">Tapa / lona pick-up</option><option value="barras">Barras</option><option value="ruedas">Llantas y neumáticos</option></select>
+  <button class="btn btn-d" onclick="findFor()">Buscar</button>
+ </div>
+ <div class="finder-result" id="fRes"></div>
+</div>
+
+<!-- CATEGORÍAS -->
+<section>
+ <div class="wrap">
+  <div class="sec-head"><div><span class="tag">Categorías</span><h2>Todo para tu vehículo</h2></div><p>Elige una categoría o usa el buscador. Si no está lo que buscas, lo fabricamos.</p></div>
+  <div class="cats">
+   <a class="cat y" href="#tienda" onclick="setCat('enganches')"><svg><use href="#i-hitch"/></svg><div><h3>Remolcar</h3><span>Enganches para más de 500 modelos</span></div></a>
+   <a class="cat" href="#tienda" onclick="setCat('carros')"><svg><use href="#i-trailer"/></svg><div><h3>Carros de arrastre</h3><span>Plataforma, romano, motos, náutico</span></div></a>
+   <a class="cat" href="#tienda" onclick="setCat('offroad')"><svg><use href="#i-bumper"/></svg><div><h3>Off road</h3><span>Bumpers y porta ruedas a pedido</span></div></a>
+   <a class="cat" href="#tienda" onclick="setCat('pickup')"><svg><use href="#i-cover"/></svg><div><h3>Cubrir la pick-up</h3><span>Tapas plegables, retráctiles y lonas</span></div></a>
+   <a class="cat" href="#tienda" onclick="setCat('bicis')"><svg><use href="#i-bike"/></svg><div><h3>Bicicletas</h3><span>Portabicicletas de enganche</span></div></a>
+   <a class="cat" href="#tienda" onclick="setCat('ruedas')"><svg><use href="#i-tire"/></svg><div><h3>Llantas y neumáticos</h3><span>Ruta, AT y MT</span></div></a>
+   <a class="cat" href="#tienda" onclick="setCat('barras')"><svg><use href="#i-rack"/></svg><div><h3>Barras y pisaderas</h3><span>Para trabajo y para salir</span></div></a>
+   <a class="cat y" href="#empresas"><svg><use href="#i-mine"/></svg><div><h3>Empresas y minería</h3><span>Equipamiento certificado</span></div></a>
+  </div>
+ </div>
+</section>
+
+<!-- TIENDA -->
+<section id="tienda" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="tag">Tienda online</span><h2>Productos destacados</h2></div><p>Catálogo real de Carvan: 762 productos con sus precios y fotos. Usa el buscador por vehículo o filtra por categoría.</p></div>
+  <div class="filters" id="filters">
+   <input class="search" id="q" placeholder="Buscar en el catálogo… ej: tapa retráctil hilux" oninput="render()">
+  </div>
+  <p id="count" style="color:var(--muted);font-size:14px;margin:-10px 0 14px"></p>
+  <div class="grid" id="grid"></div>
+  <div id="more" style="text-align:center;margin-top:24px"></div>
+ </div>
+</section>
+
+<!-- POR QUÉ -->
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="tag">Cómo funciona</span><h2>Compras, agendas y te vas listo</h2></div></div>
+  <div class="steps3">
+   <div class="step"><b>01</b><div><h4>Compras en línea</h4><p>Buscas por tu vehículo, eliges y pagas con Mercado Pago o Webpay.</p></div></div>
+   <div class="step"><b>02</b><div><h4>Agendas la instalación</h4><p>En la misma compra eliges día y bloque en nuestro taller de Santiago.</p></div></div>
+   <div class="step"><b>03</b><div><h4>Te vas con todo instalado</h4><p>Lo instalamos y revisamos contigo antes de entregarte el auto.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="why">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="tag" style="color:var(--yellow)">Por qué Carvan</span><h2>Ingeniería, no improvisación</h2></div></div>
+  <div class="grid4">
+   <div class="it"><h3>Fabricación propia</h3><p>Diseñamos y soldamos en nuestra metalúrgica. Controlamos material, espesor y terminación.</p></div>
+   <div class="it"><h3>Compatibilidad verificada</h3><p>Antes de vender revisamos que el producto calce con tu marca, modelo y año.</p></div>
+   <div class="it"><h3>Instalación profesional</h3><p>Enganches, tapas, barras y pisaderas instalados por nuestro equipo técnico.</p></div>
+   <div class="it"><h3>Listo para circular</h3><p>Gestionamos patente y revisión técnica de tu carro de arrastre como servicio adicional.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- A MEDIDA -->
+<section id="a-medida">
+ <div class="wrap custom">
+  <div class="panel">
+   <span class="tag" style="color:var(--ink)">Metalúrgica Carvan</span>
+   <h2>¿No existe? Lo fabricamos.</h2>
+   <p style="margin-bottom:22px">Carros de arrastre especiales, bumpers, porta ruedas, racks de carga, estructuras y carrocerías. Si lo puedes dibujar, lo podemos construir.</p>
+   <a class="btn btn-d" href="#contacto" onclick="pre('Fabricación a medida')">Cotizar fabricación →</a>
+  </div>
+  <div class="steps">
+   <div class="step"><b>01</b><div><h4>Nos cuentas qué necesitas</h4><p>Por WhatsApp o formulario: vehículo, uso, medidas o una foto de referencia.</p></div></div>
+   <div class="step"><b>02</b><div><h4>Diseño y cotización</h4><p>Nuestros ingenieros proponen la solución, materiales y plazo.</p></div></div>
+   <div class="step"><b>03</b><div><h4>Fabricación</h4><p>Cortamos, soldamos y pintamos en nuestra planta.</p></div></div>
+   <div class="step"><b>04</b><div><h4>Instalación o despacho</h4><p>Lo instalamos en taller o lo enviamos a cualquier parte de Chile.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- EMPRESAS -->
+<section id="empresas" style="padding-top:0">
+ <div class="wrap">
+  <div class="biz">
+   <div>
+    <span class="tag" style="color:var(--yellow)">Empresas · Contratistas · Minería</span>
+    <h2 style="font-size:46px;margin-top:8px">Equipamos tu flota completa</h2>
+    <ul>
+     <li>Equipamiento minero para camionetas de faena</li>
+     <li>Racks, barras antivuelco y carrocerías para trabajo</li>
+     <li>Carros de arrastre para generadores y compresores</li>
+     <li>Venta mayorista de accesorios (importadora propia)</li>
+     <li>Transporte nacional e internacional de carga</li>
+    </ul>
+    <a class="btn btn-y" href="#contacto" onclick="pre('Cotización empresa / flota')">Solicitar cotización para empresa</a>
+   </div>
+   <svg viewBox="0 0 100 100" style="width:100%;max-width:260px;color:#FFC20E;justify-self:center"><use href="#i-rack"/></svg>
+  </div>
+ </div>
+</section>
+
+<!-- MARCAS -->
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head" style="justify-content:center;text-align:center"><div><span class="tag">Compatibilidad</span><h2>Trabajamos con todas las marcas</h2></div></div>
+  <div class="brands" id="brands"></div>
+ </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" style="background:#fff">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="tag">Blog Carvan</span><h2>Guías y consejos</h2></div><p>Respondemos las dudas que más nos hacen. Contenido pensado para que nos encuentres en Google.</p></div>
+  <div class="posts" id="posts"></div>
+ </div>
+</section>
+
+<!-- NOSOTROS + FAQ -->
+<section id="nosotros">
+ <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:40px" id="nosGrid">
+  <div>
+   <span class="tag">Quiénes somos</span>
+   <h2 style="font-size:48px;margin:8px 0 16px">Hecho por gente que vive los vehículos</h2>
+   <p style="margin-bottom:14px">Empresas Carvan nace de profesionales metalúrgicos, ingenieros y comerciales apasionados por los vehículos. Combinamos ingeniería, calidad y experiencia para entregar soluciones reales.</p>
+   <p style="margin-bottom:14px"><b>Metalúrgica:</b> diseño y fabricación de bumpers 4x4, enganches americanos, carros de arrastre y estructuras de carga.<br><b>Importadora:</b> venta mayorista de accesorios automotrices.<br><b>Transporte:</b> carga nacional e internacional, LTL y asesoría en comercio exterior.</p>
+  </div>
+  <div class="faq">
+   <span class="tag">Preguntas frecuentes</span>
+   <h2 style="font-size:48px;margin:8px 0 16px">Dudas comunes</h2>
+   <details><summary>¿Fabrican carros y enganches a medida?</summary><p>Sí. Diseñamos según tu vehículo y el uso que le darás, desde un carro porta equipaje hasta uno para maquinaria.</p></details>
+   <details><summary>¿Hacen envíos a todo Chile?</summary><p>Sí. Los enganches americanos dependen de stock y en algunos casos requieren instalación en nuestro taller.</p></details>
+   <details><summary>¿Me entregan el carro con patente y revisión técnica?</summary><p>Sí, como servicio adicional gestionamos la patente y la revisión técnica para que salgas circulando.</p></details>
+   <details><summary>¿Cómo sé si un producto le sirve a mi auto?</summary><p>Usa el buscador por vehículo o escríbenos por WhatsApp con marca, modelo y año. Verificamos compatibilidad antes de vender.</p></details>
+   <details><summary>¿Instalan los productos?</summary><p>Sí: enganches, tapas, barras antivuelco, pisaderas y accesorios off road.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="background:#fff">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="tag">Contacto</span><h2>Cotiza con nosotros</h2></div><p>Respondemos rápido. Si es urgente, escríbenos directo por WhatsApp.</p></div>
+  <div class="contact">
+   <form onsubmit="sendForm(event)">
+    <input id="cName" required placeholder="Nombre">
+    <input id="cPhone" required placeholder="Teléfono / WhatsApp">
+    <input id="cCar" placeholder="Vehículo (marca, modelo y año)">
+    <select id="cTopic"><option>Enganche americano</option><option>Carro de arrastre</option><option>Off road / bumper / porta rueda</option><option>Pick-up (tapa, barra, pisadera)</option><option>Fabricación a medida</option><option>Cotización empresa / flota</option><option>Otro</option></select>
+    <textarea id="cMsg" rows="4" placeholder="Cuéntanos qué necesitas"></textarea>
+    <button class="btn btn-y" style="justify-content:center">Enviar cotización por WhatsApp</button>
+   </form>
+   <div class="cinfo">
+    <a href="https://wa.me/56944430255" target="_blank" rel="noopener"><i>💬</i><div><small>Ventas online · WhatsApp</small><b>+56 9 4443 0255</b></div></a>
+    <a href="tel:+56977628636"><i>📞</i><div><small>Ventas</small><b>+56 9 7762 8636</b></div></a>
+    <a href="mailto:ventas@carvan.cl"><i>✉️</i><div><small>Correo</small><b>ventas@carvan.cl</b></div></a>
+    <a href="https://www.instagram.com/carvancl" target="_blank" rel="noopener"><i>📷</i><div><small>Instagram</small><b>@carvancl</b></div></a>
+    <a href="https://www.facebook.com/carvancl" target="_blank" rel="noopener"><i>f</i><div><small>Facebook</small><b>/carvancl</b></div></a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div>
+    <div class="logo" style="margin-bottom:12px"><span class="txt" style="display:block">CARVAN</span></div>
+    <p>Enganches, carros de arrastre y equipamiento para vehículos. Fabricación propia en Chile.</p>
+    <div class="pay"><span>Mercado Pago</span><span>Webpay</span></div>
+   </div>
+   <div><h5>Tienda</h5><a href="#tienda" onclick="setCat('enganches')">Enganches</a><a href="#tienda" onclick="setCat('carros')">Carros de arrastre</a><a href="#tienda" onclick="setCat('offroad')">Off road</a><a href="#tienda" onclick="setCat('pickup')">Pick-up</a><a href="#tienda" onclick="setCat('bicis')">Portabicicletas</a></div>
+   <div><h5>Ayuda</h5><a href="#">Seguir mi pedido</a><a href="#">Cambios y devoluciones</a><a href="#">Garantías</a><a href="#">Envíos</a><a href="#">Términos y condiciones</a></div>
+   <div><h5>Carvan</h5><a href="#nosotros">Quiénes somos</a><a href="#empresas">Empresas y minería</a><a href="#blog">Blog</a><a href="#contacto">Contacto</a></div>
+  </div>
+  <div class="bottom"><span>© 2026 Sociedad de Inversiones Carvan SpA · RUT [por completar] · Rep. legal [por completar] · [dirección del taller]</span><span>ventas@carvan.cl · +56 9 7762 8636</span></div>
+ </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/56944430255?text=Hola%20Carvan%2C%20necesito%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="WhatsApp">
+ <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>
+</a>
+
+<!-- Carro -->
+<div class="overlay" id="ov" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer" aria-label="Carro de compra">
+ <div class="dh"><h3>Tu carro</h3><button onclick="closeAll()" style="font-size:24px">✕</button></div>
+ <div class="items" id="items"></div>
+ <div class="df">
+  <div id="total" style="font-size:15px"></div>
+  <div id="rmNote" class="hide" style="font-size:13px;background:#fff3c4;padding:8px 10px;border-radius:8px">📍 Tu carro tiene productos que se entregan solo con instalación en nuestro taller de Santiago.</div>
+  <input id="kName" placeholder="Nombre">
+  <input id="kCar" placeholder="Tu vehículo (marca, modelo y año)">
+  <select id="kShip" onchange="toggleDf()"><option value="taller">Instalación en nuestro taller (Santiago)</option><option value="despacho">Despacho a domicilio</option></select>
+  <div id="agenda" class="row2"><input id="kFecha" type="date" aria-label="Día de instalación"><select id="kBloque"><option>Mañana (9 a 13)</option><option>Tarde (14 a 18)</option></select></div>
+  <select id="kDoc" onchange="toggleDf()"><option value="boleta">Boleta</option><option value="factura">Factura (empresas)</option></select>
+  <div id="factura" class="hide" style="display:grid;gap:8px"><input id="kRut" placeholder="RUT empresa (76.123.456-7)"><input id="kRazon" placeholder="Razón social"></div>
+  <button class="btn btn-y" style="justify-content:center" onclick="checkout()">Ir a pagar</button>
+  <small style="color:var(--muted);text-align:center">Demo: en la tienda real aquí se paga con Mercado Pago o Webpay. En esta maqueta el pedido se envía por WhatsApp.</small>
+ </div>
+</aside>
+
+<div class="modal" id="modal"><div class="overlay on" style="position:absolute" onclick="closeAll()"></div><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA = "56944430255";
+const U = "https://carvan.cl/wp-content/uploads/";
+const IMG=["2025/12/1-2.png", "2025/12/MODELO-96-TD-1.png", "2025/12/MODELO-Q-340-2.png", "2025/12/MODELO-Q-340.png", "2025/08/Carro-de-arrastre-plataforma-multiuso.png", "2025/12/MODELO-CCT-580.png", "2025/12/MODELO-F-610.png", "2025/12/c-211-p.png", "2025/12/MODELO-C-211.png", "2025/12/MODELO-C-211-2.png", "2025/05/1.png", "2025/06/Rotula-cromada-de-2-pulg-enganche-americano.png", "2025/09/CABLE-DE-SEGURIDAD-CON-CANDADO-PARA-PORTABICICLETA.png", "2025/09/BUZZTREKKER.png", "2025/09/PILOT-4X4.png", "2025/09/PILOT.png", "2025/09/MOOSE-H4.png", "2025/09/BUZZYBEE-H2.png", "2025/09/E-HORNET-H3.png", "2025/09/EAZZY-4.png", "2025/09/SCORPION-LITE-3.png", "2025/09/SCORPION-LITE-2.png", "2025/09/BUFFALO-H4-3.png", "2025/08/ESTANQUE-DE-AGUA-30-LTS.png", "2025/08/AISLANTE-TERMICO-CARPA-DE-TECHO-SOLLIPULLI.png", "2025/08/DUCHA-LATERAL.png", "2025/08/TOLDO-ABANICO-SIN-PATAS-1.png", "2025/08/TOLDO-ABANICO-CON-PATAS-Y-ANEXO.png", "2025/08/TOLDO-LASCAR-2-X-2.5-MTS-1.png", "2025/08/CARPA-TECHO-RIGIDO-VERTICAL-PARA-2-3-PERSONAS.png", "2025/08/CARPA-TECHO-RIGIDO-LATERAL.png", "2025/08/CARPA-SOLLIPULLI-PARA-2-3-PERSONAS.png", "2025/08/RACK-DE-TECHO-PORTATIL.png", "2025/08/CUBRE-BARRAS-2.0.png", "2025/08/BARRAS-ANCHAS-DESPEGADA-DEL-TECHO.png", "2025/08/BARRAS-PARA-RIEL-PEGADO-AL-TECHO-NEOMIO-PREMIUM.png", "2025/08/BARRAS-PARA-RIEL-PEGADO-AL-TECHO-NEOMIO.png", "2025/08/BARRAS-PARA-PUNTO-DE-ANCLAJE.png", "2025/08/BARRAS-AERODINAMICAS-PARA-RIEL-PEGADO.png", "2025/08/BARRAS-PORTAEQUIPAJE-LAUCA.png", "2025/08/PAD-CAMIONETA-PARA-6-BICICLETAS.png", "2025/08/PAD-CAMIONETA-PARA-4-BICICLETAS.png", "2025/08/PAD-CAMIONETA-PARA-3-BICICLETAS.png", "2025/08/PAD-CAMIONETA-PARA-2-BICICLETAS.png", "2025/08/PAD-TABLAS-DE-SURF.png", "2025/08/COLGADOR-DE-BICICLETA.png", "2025/08/PASADOR-CON-LLAVE-DE-SEGURIDAD.png", "2025/08/PORTABICICLETAS-BASE-PARA-3-BICICLETAS.png", "2025/08/PORTABICICLETAS-E-BIKES-PARA-2-BICICLETAS.png", "2025/08/PORTABICICLETAS-ENGANCHE-AMERICANO-PARA-4-BICICLETAS.png", "2025/08/PORTABICICLETAS-ENGANCHE-AMERICANO-PARA-3-BICICLETAS.png", "2025/08/PORTABICICLETAS-ENGANCHE-AMERICANO-PARA-2-BICICLETAS.png", "2025/08/PORTABICICLETAS-LLAIMA-PARA-1-BICICLETA.png", "2025/08/Portabicicletas-Calbuco.png", "2025/08/Portabicicleta-Kugan-Talon-2.png", "2025/08/Portabicicleta-Kugan-Kodiak-Pro-2.png", "2025/08/Portabicicleta-Kugan-Aspen-3.png", "2025/08/Portabicicleta-Kugan-Nomad-Pro-4.png", "2025/08/Portabicicleta-Kugan-Ranger-Pro-3-1.png", "2025/08/Kugan-Barra-Adaptador-Universal-De-Marco-Para-Bicicleta.png", "2025/08/Portabicicleta-Kugan-Maverick-Pro-2.png", "2025/08/Portabicicleta-Kugan-Austin-Pro-2-Lock.png", "2025/08/Equipamiento-Minero.png", "2025/07/Lona-Maritima-Flash-Cover-1.png", "2025/08/TAPA-RETRACTIL-ELECTRICA.png", "2025/08/TAPA-PLEGABLE-RIGIDA.png", "2025/07/Barra-Antivuelco-Platina-Inoxidable.png", "2025/07/BARRA-ANTIVUELCO-MODELO-LATERAL.png", "2025/07/Barra-Antivuelco-New-K1-Negro-Matte.png", "2025/07/Barra-antivuelco-New-K1-cromada.png", "2025/07/PAD-CAMIONETA-PARA-5-BICICLETAS.png", "2025/07/NEUMATICOS-MIRAGE-TIRES-MR-162-185-60R13.png", "2025/07/NEUMATICOS-MIRAGE-TIRES-MR-200-175R14.png", "2025/07/NEUMATICOS-MIRAGE-TIRES-MR-300-195R15.png", "2025/07/NEUMATICOS-MIRAGE-TIRES-MR-AT172-265-70R17.png", "2025/07/NEUMATICOS-MIRAGE-TIRES-MR-MT172-33X12.50R20.png", "2025/07/NEUMATICOS-AGRICOLA-TM700-260-80R20.png", "2025/07/NEUMATICOS-BLACK-ARROW-V62-195R15.png", "2025/07/NEUMATICOS-195-60R16-MODELO-RXQUEST-C02.png", "2025/07/LLAVE-DE-RUEDA-UNIVERSAL.png", "2025/07/LLANTA-ARO-175-pulg.png", "2025/07/LLANTA-ARO-16-pulg-8X165-COLOR-NEGRA.png", "2025/07/LLANTA-ARO-16-pulg-6X139-COLOR-NEGRA.png", "2025/07/LLANTA-ARO-15-pulg-5X112.png", "2025/07/LLANTA-ARO-14-pulg-4X98.png", "2025/07/LLANTA-ARO-14-pulg-4X100-COLOR-ALUMINIO.png", "2025/07/LLANTA-ARO-13-pulg-4X100-COLOR-ALUMINIO-1.png", "2025/07/LLANTA-ARO-13-pulg-4X100-COLOR-ALUMINIO.png", "2025/07/LLANTA-AMERICANA-ARO-14-pulg-6X139.png", "2025/07/LLANTA-AMERICANA-ARO-14-pulg-4X100.png", "2025/07/LLANTA-AMERICANA-ARO-13-pulg-5X114.png", "2025/07/LLANTA-AMERICANA-ARO-13-pulg-4X100.png", "2025/07/PORTA-4-BICICLETAS.png", "2025/07/PORTA-2-BICICLETAS-1.png", "2025/07/Capota-Maritima-Flex-2.png", "2025/07/BARRAS-ANTIVUELCO-KEKO-K3-NEGRO.png", "2025/07/BARRAS-ANTIVUELCO-KEKO-K1-NEGRO.png", "2025/07/MODELO-COT-1800-2.png", "2025/06/Enchufe-Hembra.png", "2025/06/soporte-enchufe-2.png", "2025/06/Coloso-con-pasador.png", "2025/06/Pasador-de-5-8-Pulg-16mm-con-seguro-R-para-enganche-americano.png", "2025/06/Sopoprte-de-Rotula-enganche-americano-4-pulgadas-0.png", "2025/06/Sopoprte-de-Rotula-enganche-americano-2-pulgadas.png", "2025/06/Tubo-Receptor-enganche-americano-12-pulgadas.png", "2025/06/Tubo-Receptor-enganche-americano-6-pulgadas.png", "2025/05/Pisaderas-Shark-0.png"];
+const RAW=[[5333,"CANASTO TIPO PARRILLA PARA ENGANCHE AMERICANO",260000,null,"enganches",0,1],[5328,"CARRO DE ARRASTRE ROMANO MODELO 96-TD E / TOW DOLLY",1965600,null,"carros",1,1],[5327,"CARRO DE ARRASTRE PARA CUATRIMOTO MODELO Q-340 L",1428960,null,"carros",2,1],[5323,"CARRO DE ARRASTRE PARA CUATRIMOTO MODELO Q-340",1083680,null,"carros",3,1],[5322,"PLATAFORMA MULTIPROPÓSITO MODELO CAT-AR L",1794520,null,"carros",4,1],[5321,"PLATAFORMA MULTIPROPÓSITO MODELO CAT-AR",1448720,null,"carros",4,1],[5318,"PLATAFORMA MULTIPROPÓSITO MODELO CCT-580",1656720,null,"carros",5,1],[5316,"PLATAFORMA MULTIPROPÓSITO MODELO F-610",2476240,null,"carros",6,1],[5314,"CARRO PORTA EQUIPAJE MODELO C-211 P",1768000,null,"carros",7,1],[5313,"CARRO PORTA EQUIPAJE MODELO C-211 L",2704000,null,"carros",8,1],[5308,"CARRO PORTA EQUIPAJE MODELO C-211",2496000,null,"carros",9,1],[4596,"RÓTULA 50 MM X 1″ 3500 LB",16000,null,"enganches",11,1],[4591,"CABLE DE SEGURIDAD CON CANDADO PARA PORTABICICLETA",64480,null,"bicis",12,1],[4587,"PORTABICICLETA BUZZ RACK BUZZTREKKER",239990,null,"bicis",13,1],[4586,"PORTABICICLETA BUZZ RACK PILOT 4X4",299990,null,"bicis",14,1],[4582,"PORTABICICLETA BUZZ RACK PILOT",249990,null,"bicis",15,1],[4578,"PORTABICICLETA BUZZ RACK MOOSE H4",189990,null,"bicis",16,1],[4572,"PORTABICICLETA BUZZ RACK NEW BUZZYBEE H2",289990,null,"bicis",17,1],[4569,"PORTABICICLETA BUZZ RACK E-HORNET H3",429990,null,"bicis",18,1],[4565,"PORTABICICLETA BUZZ RACK EAZZY 4",549990,null,"bicis",19,1],[4562,"PORTABICICLETA BUZZ RACK SCORPION LITE 3",549990,null,"bicis",20,1],[4559,"PORTABICICLETA BUZZ RACK SCORPION LITE 2",499990,null,"bicis",21,1],[4554,"PORTABICICLETA BUZZ RACK BUFFALO H4",279990,null,"bicis",22,1],[4522,"ESTANQUE DE AGUA 30 LTS",259990,null,"camping",23,1],[4521,"AISLANTE TÉRMICO CARPA DE TECHO 5P SOLLIPULLI",187190,null,"camping",24,1],[4516,"AISLANTE TÉRMICO CARPA DE TECHO 3P SOLLIPULLI",166390,null,"camping",24,1],[4512,"DUCHA LATERAL",259990,null,"camping",25,1],[4507,"TOLDO ABANICO SIN PATAS",571990,null,"camping",26,1],[4502,"TOLDO ABANICO CON PATAS Y ANEXO",675990,null,"camping",27,1],[4498,"TOLDO LÁSCAR 2 X 2,5 MTS",259990,null,"camping",28,1],[4493,"CARPA TECHO RÍGIDO VERTICAL PARA 2-3 PERSONAS",1663990,null,"camping",29,1],[4492,"CARPA TECHO RÍGIDO LATERAL PARA 4-5 PERSONAS",2079990,null,"camping",30,1],[4486,"CARPA TECHO RÍGIDO LATERAL PARA 2-3 PERSONAS",1871990,null,"camping",30,1],[4485,"CARPA SOLLIPULLI PARA 4-5 PERSONAS",1663990,null,"camping",31,1],[4479,"CARPA SOLLIPULLI PARA 2-3 PERSONAS",1455990,null,"camping",31,1],[4475,"RACK DE TECHO PORTÁTIL",51990,null,"camping",32,1],[4471,"CUBRE BARRAS 2.0",39990,null,"barras",33,1],[4465,"BARRAS ANCHAS DESPEGADA DEL TECHO",99990,null,"barras",34,1],[4464,"BARRAS PARA RIEL PEGADO AL TECHO NEOMIO PREMIUM 130 CM",189990,null,"barras",35,1],[4461,"BARRAS PARA RIEL PEGADO AL TECHO NEOMIO PREMIUM 120 CM",169990,null,"barras",35,1],[4457,"BARRAS PARA RIEL PEGADO AL TECHO NEOMIO",79990,null,"barras",36,1],[4453,"BARRAS PARA PUNTO DE ANCLAJE",119990,null,"barras",37,1],[4450,"BARRAS AERODINÁMICAS PARA RIEL PEGADO",119990,null,"barras",38,1],[4442,"BARRAS PORTAEQUIPAJE LAUCA",89990,null,"barras",39,0],[4428,"PAD CAMIONETA PARA 6 BICICLETAS",103990,null,"bicis",40,1],[4424,"PAD CAMIONETA PARA 4 BICICLETAS",93590,null,"bicis",41,1],[4420,"PAD CAMIONETA PARA 3 BICICLETAS",72790,null,"bicis",42,1],[4416,"PAD CAMIONETA PARA 2 BICICLETAS",62390,null,"bicis",43,1],[4407,"PAD TABLAS DE SURF",31190,null,"bicis",44,1],[4403,"COLGADOR DE BICICLETA",16630,null,"bicis",45,1],[4396,"PASADOR CON LLAVE DE SEGURIDAD",20790,null,"bicis",46,1],[4391,"PORTABICICLETAS BASE PARA 3 BICICLETAS",259990,null,"bicis",47,1],[4387,"PORTABICICLETAS E-BIKES PARA 2 BICICLETAS",311990,null,"bicis",48,1],[4384,"PORTABICICLETAS ENGANCHE AMERICANO PARA 4 BICICLETAS",124790,null,"bicis",49,1],[4380,"PORTABICICLETAS ENGANCHE AMERICANO PARA 3 BICICLETAS",114390,null,"bicis",50,1],[4375,"PORTABICICLETAS ENGANCHE AMERICANO PARA 2 BICICLETAS",103990,null,"bicis",51,1],[4371,"PORTABICICLETAS LLAIMA PARA 1 BICICLETA",72790,null,"bicis",52,1],[4366,"PORTABICICLETAS CALBUCO PARA 3 BICICLETAS",62390,null,"bicis",53,1],[4342,"PORTABICICLETA KUGAN TALON 2",218390,null,"bicis",54,1],[4336,"PORTABICICLETA KUGAN KODIAK PRO 2",726960,null,"bicis",55,1],[4334,"PORTABICICLETA KUGAN ASPEN 3",228790,null,"bicis",56,1],[4328,"PORTABICICLETA KUGAN NOMAD PRO 4",239190,null,"bicis",57,1],[4322,"PORTABICICLETA KUGAN RANGER PRO 3",830960,null,"bicis",58,1],[4319,"BARRA DE ADAPTADOR UNIVERSAL DE MARCO PARA BICICLETA",31190,null,"bicis",59,1],[4317,"PORTABICICLETA KUGAN MAVERICK PRO 2",581360,null,"bicis",60,1],[4314,"PORTABICICLETA KUGAN AUSTIN PRO 2 LOCK",343190,null,"bicis",61,1],[4249,"EQUIPAMIENTO MINERO PREMIUM CERTIFICADO",null,null,"mineria",62,1],[4246,"LONA MARÍTIMA CON AMORTIGUADOR PARA CHEVROLET SILVERADO CAB DOBLE 2014-2018",249900,null,"pickup",63,1],[4245,"LONA MARÍTIMA CON AMORTIGUADOR PARA CHEVROLET SILVERADO CAB SIMPLE 2014-2018",249900,null,"pickup",63,1],[4244,"LONA MARÍTIMA PARA MITSUBISHI L200 CON REJA 2016-20018",249900,null,"pickup",63,1],[4243,"LONA MARÍTIMA CON BROCHES PARA FORD RAPTOR F150 2016",249900,null,"pickup",63,1],[4242,"LONA MARÍTIMA CON BROCHES PARA FORD F150 2016",249900,null,"pickup",63,1],[4241,"LONA MARÍTIMA FLASH COVER ROLLER PARA JAC T6 2016-2025",249900,null,"pickup",63,1],[4240,"LONA MARÍTIMA FLASH COVER PARA VOLKSWAGEN AMAROK 2017-2025",249900,null,"pickup",63,1],[4239,"LONA MARÍTIMA FLASH COVER PARA TOYOTA HILUX 2016-2025",249900,null,"pickup",63,1],[4238,"LONA MARÍTIMA FLASH COVER PARA JMC VIGUS 2020-2025",249900,null,"pickup",63,1],[4237,"LONA MARÍTIMA FLASH COVER PARA JAC T8 2022-2025",249900,null,"pickup",63,1],[4236,"LONA MARÍTIMA FLASH COVER PARA JAC T6 2016-2025",249900,null,"pickup",63,1],[4235,"LONA MARÍTIMA FLASH COVER PARA GREAT WALL WINGLE 6 2018-2025",249900,null,"pickup",63,1],[4234,"LONA MARÍTIMA FLASH COVER PARA GREAT WALL WINGLE 5 2011-2025",249900,null,"pickup",63,1],[4233,"LONA MARÍTIMA FLASH COVER PARA GREAT WALL POER 2020-2025",249900,null,"pickup",63,1],[4232,"LONA MARÍTIMA FLASH COVER PARA FOTON TERRACOTA 2013-2025",249900,null,"pickup",63,1],[4231,"LONA MARÍTIMA FLASH COVER PARA FOTON G7 2023-2025",249900,null,"pickup",63,1],[4230,"LONA MARÍTIMA FLASH COVER PARA FORD MAVERICK 2022-2025",249900,null,"pickup",63,1],[4229,"LONA MARÍTIMA FLASH COVER PARA RAM 700 2021-2025",249900,null,"pickup",63,1],[4227,"TAPA RETRÁCTIL + RIEL PARA RAM 2500 CAB DOBLE 2014-2025 CON RAMBOX",1790000,null,"pickup",64,1],[4218,"TAPA RETRÁCTIL ELÉCTRICA PARA RAM 1500 CAB DOBLE SIN RAMBOX",1790000,null,"pickup",64,1],[4217,"TAPA RETRÁCTIL ELÉCTRICA PARA RAM 1500 CAB DOBLE 2014-2025 CON RAMBOX",1790000,null,"pickup",64,1],[4216,"TAPA RETRÁCTIL PARA PEUGEOT LANDTREK 2021-2025",1690000,null,"pickup",64,1],[4215,"TAPA RETRÁCTIL PARA CHANGAN HUNTER 2021-2025",1690000,null,"pickup",64,1],[4214,"TAPA RETRÁCTIL ELÉCTRICA PARA RENAULT ALASKAN 2017-2022",1690000,null,"pickup",64,1],[4213,"TAPA RETRÁCTIL ELÉCTRICA PARA NISSAN NP300 CAB DOBLE 2015-2020",1690000,null,"pickup",64,1],[4212,"TAPA RETRÁCTIL ELÉCTRICA PARA NISSAN NAVARA CAB DOBLE 2021-2025",1690000,null,"pickup",64,1],[4211,"TAPA RETRÁCTIL ELÉCTRICA PARA MAZDA BT-50 CAB DOBLE 2021-2025",1690000,null,"pickup",64,1],[4210,"TAPA RETRÁCTIL ELÉCTRICA PARA MAXUS T90",1690000,null,"pickup",64,1],[4209,"TAPA RETRÁCTIL ELÉCTRICA PARA MAXUS T60 2018",1690000,null,"pickup",64,1],[4208,"TAPA RETRÁCTIL ELÉCTRICA PARA JEEP GLADIATOR 2019-2025",1690000,null,"pickup",64,1],[4207,"TAPA RETRÁCTIL ELÉCTRICA TOYOTA TUNDRA 2007-2024",1790000,null,"pickup",64,1],[4206,"TAPA RETRÁCTIL ELÉCTRICA PARA VOLKSWAGEN AMAROK 2010-2025",1690000,null,"pickup",64,1],[4205,"TAPA RETRÁCTIL ELÉCTRICA PARA FORD RANGER NO LIMITED 2023 (REFORZADA)",1690000,null,"pickup",64,1],[4204,"TAPA RETRÁCTIL ELÉCTRICA PARA FORD RANGER LIMITED 2023",1690000,null,"pickup",64,1],[4203,"TAPA RETRÁCTIL ELÉCTRICA PARA FORD F150 DOBLE CAB 2009-2025",1790000,null,"pickup",64,1],[4202,"TAPA RETRÁCTIL ELÉCTRICA PARA CHEVROLET SILVERADO DOBLE CAB 2014-2025",1790000,null,"pickup",64,1],[4201,"TAPA RETRÁCTIL ELÉCTRICA PARA MAZDA BT-50 2022-2025",1690000,null,"pickup",64,1],[4200,"TAPA RETRÁCTIL ELÉCTRICA PARA CHEVROLET COLORADO 2024-2025",1690000,null,"pickup",64,1],[4199,"TAPA RETRÁCTIL PARA FOTON V9 2025+",1149000,null,"pickup",64,1],[4198,"TAPA RETRÁCTIL PARA FOTON V7 2025+",1149000,null,"pickup",64,1],[4197,"TAPA RETRÁCTIL PARA JAC T8 2018-2025",1149000,null,"pickup",64,1],[4196,"TAPA RETRÁCTIL PARA JAC T6 2016-2025",1149000,null,"pickup",64,1],[4195,"TAPA RETRÁCTIL PARA VOLKSWAGEN AMAROK 2010-2025",1149000,null,"pickup",64,1],[4194,"TAPA RETRÁCTIL PARA TOYOTA TUNDRA 2007-2025",1199000,null,"pickup",64,1],[4193,"TAPA RETRÁCTIL PARA TOYOTA HILUX 2016-2025",1149000,null,"pickup",64,1],[4192,"TAPA RETRÁCTIL PARA SSANGYONG MUSSO GRAND 2018-2025",1149000,null,"pickup",64,1],[4191,"TAPA RETRÁCTIL PARA SSANGYONG MUSSO 2018-2025",1149000,null,"pickup",64,1],[4190,"TAPA RETRÁCTIL PARA RAM 1500 CAB DOBLE SIN RAMBOX 2009-2025",1199000,null,"pickup",64,1],[4189,"TAPA RETRÁCTIL PARA RAM 1500 CAB DOBLE SIN RAMBOX",1199000,null,"pickup",64,1],[4188,"TAPA RETRÁCTIL PARA RAM 1500 CAB DOBLE CON RAMBOX 2014-2025",1199000,null,"pickup",64,1],[4187,"TAPA RETRÁCTIL PARA CHANGAN HUNTER 2021-2025",1149000,null,"pickup",64,1],[4186,"TAPA RETRÁCTIL PARA PEUGEOT LANDTREK 2021-2025",1149000,null,"pickup",64,1],[4185,"TAPA RETRÁCTIL PARA RENAULT ALASKAN 2017-2025",1149000,null,"pickup",64,1],[4184,"TAPA RETRÁCTIL PARA NISSAN NP300 CAB DOBLE 2015-2020",1149000,null,"pickup",64,1],[4183,"TAPA RETRÁCTIL PARA NISSAN NAVARA CAB DOBLE 2021-2025",1149000,null,"pickup",64,1],[4182,"TAPA RETRÁCTIL PARA MITSUBISHI L200 2024-2025",1149000,null,"pickup",64,1],[4181,"TAPA RETRÁCTIL MITSUBISHI L200 2015-2023",1149000,null,"pickup",64,1],[4180,"TAPA RETRÁCTIL PARA MAZDA BT-50 2012-2020",1149000,null,"pickup",64,1],[4179,"TAPA RETRÁCTIL PARA MAXUS T90 2024",1149000,null,"pickup",64,1],[4178,"TAPA RETRÁCTIL PARA MAXUS T60 2018-2025",1149000,null,"pickup",64,1],[4177,"TAPA RETRÁCTIL PARA JMC GRAND AVENUE 2024-2025",1149000,null,"pickup",64,1],[4176,"TAPA RETRÁCTIL PARA JEEP GLADIATOR 2019-2025 (REFORZADA)",1149000,null,"pickup",64,1],[4175,"TAPA RETRÁCTIL PARA GREAT WALL POER 2021-2025",1149000,null,"pickup",64,1],[4174,"TAPA RETRÁCTIL PARA TOYOTA HILUX 2016-2025",1149000,null,"pickup",64,1],[4173,"TAPA RETRÁCTIL FORD RANGER 2013-2023",1149000,null,"pickup",64,1],[4172,"TAPA RETRÁCTIL PARA FORD RANGER CAB DOBLE 2023-2025",1149000,null,"pickup",64,1],[4171,"TAPA RETRÁCTIL PARA FORD RANGER LIMITED 2023-2025",1149000,null,"pickup",64,1],[4170,"TAPA RETRÁCTIL PARA FORD MAVERICK 2022-2025",1149000,null,"pickup",64,1],[4169,"TAPA RETRÁCTIL PARA FORD F15 CAB SIMPLE 2015-2025",1199000,null,"pickup",64,1],[4168,"TAPA RETRÁCTIL PARA FORD F150 DOBLE CAB 2009-2025",1199000,null,"pickup",64,1],[4167,"TAPA RETRÁCTIL PARA CHEVROLET SILVERADO DOBLE CAB 2014-2025",1199000,null,"pickup",64,1],[4166,"TAPA RETRÁCTIL PARA CHEVOLET COLORADO HIGH COUNTRY 2018-2025",1149000,null,"pickup",64,1],[4165,"TAPA RETRÁCTIL PARA MAZDA BT-50 2022",1149000,null,"pickup",64,1],[4161,"TAPA RETRÁCTIL PARA CHEVROLET COLORADO 2024-2025",1149000,null,"pickup",64,1],[4160,"TAPA PLEGABLE RÍGIDA PARA FOTON V7 2025",569000,null,"pickup",65,1],[4159,"TAPA PLEGABLE RÍGIDA PARA FOTON V9 2025",569000,null,"pickup",65,1],[4158,"TAPA PLEGABLE RÍGIDA HONDA RIDGELINE 2017-2025",569000,null,"pickup",65,1],[4157,"TAPA PLEGABLE RÍGIDA PARA JAC T8 2018-2025",569000,null,"pickup",65,1],[4156,"TAPA PLEGABLE RÍGIDA PARA JAC T6 2016-2025",569000,null,"pickup",65,1],[4155,"TAPA PLEGABLE RÍGIDA PARA VOLKSWAGEN AMAROK V6 2017-2025 (CON BARRA)",569000,null,"pickup",65,1],[4154,"TAPA PLEGABLE RÍGIDA PARA VOLKSWAGEN AMAROK 2010-2025",569000,null,"pickup",65,1],[4153,"TAPA PLEGABLE RÍGIDA PARA RAM 1500 DOBLE CAB 2009-2025",569000,null,"pickup",65,1],[4152,"TAPA PLEGABLE RÍGIDA PARA TOYOTA HILUX 2016-2025",569000,null,"pickup",65,1],[4151,"TAPA PLEGABLE RÍGIDA PARA SSANGYONG MUSSO GRAND 2018-2025",569000,null,"pickup",65,1],[4150,"TAPA PLEGABLE RÍGIDA PARA SSANGYONG MUSSO 2018-2025",569000,null,"pickup",65,1],[4149,"TAPA PLEGABLE RÍGIDA PARA RAM 1500 SIN RAMBOX",569000,null,"pickup",65,1],[4148,"TAPA PLEGABLE RÍGIDA PARA RAM 1500 CON RAMBOX 2014-2025",569000,null,"pickup",65,1],[4147,"TAPA PLEGABLE RÍGIDA PARA PEUGEOT LANDTREK 2021-2025",569000,null,"pickup",65,1],[4146,"TAPA PLEGABLE RÍGIDA PARA CHANGAN HUNTER 2021-2025",569000,null,"pickup",65,1],[4145,"TAPA PLEGABLE RÍGIDA PARA RENAULT ALASKAN 2017-2025",569000,null,"pickup",65,1],[4144,"TAPA PLEGABLE RÍGIDA PARA NISSAN NP300 2015-2020",569000,null,"pickup",65,1],[4143,"TAPA PLEGABLE RÍGIDA PARA NISSAN NAVARA 2021-2025",569000,null,"pickup",65,1],[4142,"TAPA PLEGABLE RÍGIDA PARA MITSUBISHI L200 2024-2025",569000,null,"pickup",65,1],[4141,"TAPA PLEGABLE RÍGIDA PARA MITSUBISHI L200 2016-2023",569000,null,"pickup",65,1],[4140,"TAPA PLEGABLE RÍGIDA PARA MAXUS T90 2022-2026",569000,null,"pickup",65,1],[4139,"TAPA PLEGABLE RÍGIDA PARA MAXUS T60 2018-2025",569000,null,"pickup",65,1],[4138,"TAPA PLEGABLE RÍGIDA PARA TOYOTA HILUX 2021- 2025 (SIN ANTIVUELCO)",569000,null,"pickup",65,1],[4137,"TAPA PLEGABLE RÍGIDA PARA FORD RANGER 2013-2023",569000,null,"pickup",65,1],[4136,"TAPA PLEGABLE RÍGIDA PARA FORD RANGER 2023-2025",569000,null,"pickup",65,1],[4135,"TAPA PLEGABLE RÍGIDA PARA FORD MAVERICK 2022-2025",569000,null,"pickup",65,1],[4134,"TAPA PLEGABLE RÍGIDA PARA FORD F150 CAB SIMPLE 2015-2025",569000,null,"pickup",65,1],[4133,"TAPA PLEGABLE RÍGIDA PARA FORD F150 DOBLE CAB 2009-2025",569000,null,"pickup",65,1],[4132,"TAPA PLEGABLE RÍGIDA PARA JEEP GLADIATOR 2020-2024",569000,null,"pickup",65,1],[4131,"TAPA PLEGABLE RÍGIDA PARA CHEVROLET SILVERADO DOBLE CAB 2014-2025",569000,null,"pickup",65,1],[4130,"TAPA PLEGABLE RÍGIDA PARA CHEVROLET COLORADO HIGH COUNTRY 2018-2025",569000,null,"pickup",65,1],[4129,"TAPA PLEGABLE RÍGIDA PARA MAZDA BT-50 2021-2025",569000,null,"pickup",65,1],[4123,"TAPA PLEGABLE RÍGIDA PARA CHEVROLET COLORADO 2018-2025",569000,null,"pickup",65,1],[3633,"BARRA ANTIVUELCO PLATINA INOXIDABLE",180000,null,"barras",66,1],[3601,"BARRA ANTIVUELCO EN ACERO INOXIDABLE",190000,null,"barras",67,1],[3567,"BARRA ANTIVUELCO NEW K1 NEGRO MATTE",182000,null,"barras",68,1],[3533,"BARRA ANTIVUELCO NEW K1 CROMADA",162000,null,"barras",69,1],[3527,"PAD CAMIONETA PARA 5 BICICLETAS",98790,null,"bicis",70,1],[3526,"NEUMÁTICOS MIRAGE TIRES MR-162 165/60R14",30900,90990,"ruedas",71,1],[3524,"NEUMÁTICOS MIRAGE TIRES MR-162 185/60R13",48900,103991,"ruedas",71,1],[3522,"NEUMÁTICOS MIRAGE TIRES MR-200 175/70R14",55900,112991,"ruedas",72,1],[3520,"NEUMÁTICOS MIRAGE TIRES MR-300 195R15",79900,164990,"ruedas",73,1],[3514,"NEUMÁTICOS MIRAGE TIRES MR-AT172 215/75R15",84900,168990,"ruedas",74,1],[3512,"NEUMÁTICOS MIRAGE TIRES MR-AT172 255/70R16",94900,251990,"ruedas",74,1],[3511,"NEUMÁTICOS MIRAGE TIRES MR-AT172 245/75R16",111900,235990,"ruedas",74,1],[3510,"NEUMÁTICOS MIRAGE TIRES MR-AT172 245/70R16",116900,248990,"ruedas",74,1],[3509,"NEUMÁTICOS MIRAGE TIRES MR-AT172 265/70R16",118900,263990,"ruedas",74,1],[3508,"NEUMÁTICOS MIRAGE TIRES MR-AT172 265/70R15",118900,278990,"ruedas",74,1],[3506,"NEUMÁTICOS MIRAGE TIRES MR-AT172 245/65R17",124900,243990,"ruedas",74,1],[3505,"NEUMÁTICOS MIRAGE TIRES MR-AT172 265/75R16",129900,318990,"ruedas",74,1],[3503,"NEUMÁTICOS MIRAGE TIRES MR-AT172 245/70R17",132900,255990,"ruedas",74,1],[3500,"NEUMÁTICOS MIRAGE TIRES MR-AT172 265/70R17",133900,324990,"ruedas",74,1],[3498,"NEUMÁTICOS MIRAGE TIRES MR-MT172 31X10.50R15",156900,325929,"ruedas",75,1],[3497,"NEUMÁTICOS MIRAGE TIRES MR-MT172 265/75R16",186900,351990,"ruedas",75,1],[3495,"NEUMÁTICOS MIRAGE TIRES MR-MT172 33X12.50R20",231090,420990,"ruedas",75,1],[3491,"NEUMÁTICOS AGRÍCOLA TM700 260/80R20",349492,465990,"ruedas",76,1],[3490,"NEUMÁTICOS MIRAGE TIRES MR-200 175/70R14",55900,112991,"ruedas",72,1],[3488,"NEUMÁTICOS MIRAGE TIRES MR-200 175R14",67900,136500,"ruedas",72,1],[3481,"NEUMÁTICOS BLACK ARROW V62 195R15",78900,164990,"ruedas",77,1],[3478,"NEUMÁTICOS ROADX RXQUEST C02 195/60R16",87900,148990,"ruedas",78,1],[3475,"LLAVE DE RUEDA UNIVERSAL",8000,null,"ruedas",79,1],[3473,"LLANTA ARO 17,5″ COLOR ALUMINIO",152000,null,"ruedas",80,1],[3471,"LLANTA ARO 16″ 8X165 COLOR NEGRA",96000,null,"ruedas",81,1],[3468,"LLANTA ARO 16″ 6X139 COLOR NEGRA",90000,null,"ruedas",82,1],[3466,"LLANTA ARO 15″ 5X112 COLOR ALUMINIO",60000,null,"ruedas",83,1],[3464,"LLANTA ARO 14″ 4X98 COLOR ALUMINIO",45000,null,"ruedas",84,0],[3461,"LLANTA ARO 14″ 4X100 COLOR ALUMINIO",45000,null,"ruedas",85,1],[3459,"LLANTA ARO 13″ 4X98 COLOR ALUMINIO",39000,null,"ruedas",86,0],[3457,"LLANTA ARO 13″ 4X100 COLOR ALUMINIO",39000,null,"ruedas",87,1],[3455,"LLANTA AMERICANA ARO 14″ 6X139",46000,null,"ruedas",88,0],[3453,"LLANTA AMERICANA ARO 14″ 4X100",46000,null,"ruedas",89,1],[3450,"LLANTA AMERICANA ARO 13″ 5X114",42000,null,"ruedas",90,1],[3448,"LLANTA AMERICANA ARO 13″ 4X100",42000,null,"ruedas",91,1],[3445,"PORTABICILETAS CARVAN PARA 4 BICICLETAS 75 Kg",135190,null,"bicis",92,1],[3442,"PORTABICILETAS CARVAN PARA 2 BICICLETAS 45 Kg",114390,null,"bicis",93,1],[3428,"LONA MARÍTIMA FLASH COVER PARA CHANGAN HUNTER 2021-2025",249900,null,"pickup",63,1],[3390,"LONA MARÍTIMA FLEX KEKO PARA CHANGAN HUNTER 2021-2025",250900,null,"pickup",94,1],[3355,"BARRA ANTIVUELCO K3",null,null,"barras",95,1],[3319,"BARRA ANTIVUELCO K1",null,null,"barras",96,1],[3293,"CARRO PORTA EQUIPAJE MODELO COT-1800",1874080,null,"carros",97,1],[1955,"ENCHUFE METALICO HEMBRA EUROPEO 7 POLOS",6900,null,"enganches",98,1],[1952,"SOPORTE METÁLICO ENCHUFE HEMBRA EUROPEO",3200,null,"enganches",99,1],[1948,"ENGANCHE COLOSO CON PASADOR 1″",49500,null,"enganches",100,1],[1945,"PASADOR 5/8″ CON CHAVETA",5000,null,"enganches",101,1],[1944,"RÓTULA 2″ X 1″ 5000 LB",10000,null,"enganches",11,1],[1941,"RÓTULA 1 7/8″ X 1″ 2000 LB",10000,null,"enganches",11,1],[1940,"SOPORTE DE BOLA 4″",30000,null,"enganches",102,1],[1934,"SOPORTE DE BOLA 2″",30000,null,"enganches",103,1],[1933,"TUBO RECEPTOR DE 12″",18000,null,"enganches",104,1],[1915,"TUBO RECEPTOR DE 6″",14000,null,"enganches",105,0],[1540,"PISADERAS SHARK HEAVY DUTY PARA FORD F-150",246990,null,"barras",106,1],[0,"HYUNDAI TERRACAN 2022-2025",291200,null,"enganches",10,1],[0,"MINI COUNTRYMAN ELECTRICO 2024-2025",311990,null,"enganches",10,1],[0,"MINI COOPER ELECTRICO 2023-2025",311990,null,"enganches",10,1],[0,"MINI COUNTRYMAN 2024-2025",291200,null,"enganches",10,1],[0,"MINI ACEMAN 2024+",291200,null,"enganches",10,1],[0,"MINI COOPER 2023-2025",291200,null,"enganches",10,1],[0,"MINI F56 2024+",291200,null,"enganches",10,1],[0,"KAIYI KYX 7",291200,null,"enganches",10,1],[0,"KAIYI KYX 3 PRO",291200,null,"enganches",10,1],[0,"KAIYI KYE 5",291200,null,"enganches",10,1],[0,"KAIYI KYX 3",291200,null,"enganches",10,1],[0,"RIDDARA RD6",291200,null,"enganches",10,1],[0,"BRILLIANCE G05",291200,null,"enganches",10,1],[0,"BRILLIANCE G03F",291200,null,"enganches",10,1],[0,"BRILLIANCE T52",291200,null,"enganches",10,1],[0,"BRILLIANCE T50",291200,null,"enganches",10,1],[0,"BRILLIANCE X30",291200,null,"enganches",10,1],[0,"BRILLIANCE T32",291200,null,"enganches",10,1],[0,"BRILLIANCE T30",291200,null,"enganches",10,1],[0,"LIVAN X6 PRO HONOR",291200,null,"enganches",10,1],[0,"LIVAN X6 PRO LUX",291200,null,"enganches",10,1],[0,"JAECOO 8",291200,null,"enganches",10,1],[0,"JAECOO 7 SHS",291200,null,"enganches",10,1],[0,"JAECOO 6",291200,null,"enganches",10,1],[0,"JAECOO 5",291200,null,"enganches",10,1],[0,"OMODA E5 ELECTRICO",291200,null,"enganches",10,1],[0,"OMODA C7",291200,null,"enganches",10,1],[0,"OMODA C5",291200,null,"enganches",10,1],[0,"EXEED RX",291200,null,"enganches",10,1],[0,"EXEED VX",291200,null,"enganches",10,1],[0,"EXEED LX",291200,null,"enganches",10,1],[0,"ZX GRAN LION",291200,null,"enganches",10,1],[0,"ZX TERRALORD",291200,null,"enganches",10,1],[0,"VOLVO XC90 2002-2017",291200,null,"enganches",10,1],[0,"VOLVO XC70 2002-2025",291200,null,"enganches",10,1],[0,"VOLVO XC60 2002-2025",291200,null,"enganches",10,1],[0,"VOLVO XC40 2008-2025",291200,null,"enganches",10,1],[0,"VOLVO EC40",291200,null,"enganches",10,1],[0,"VOLVO EX90",291200,null,"enganches",10,1],[0,"VOLVO EX40",291200,null,"enganches",10,1],[0,"VOLVO EX30",291200,null,"enganches",10,1],[0,"VOLKSWAGEN ATLAS 1998-2005",291200,null,"enganches",10,1],[0,"VOLKSWAGEN BORA 2011-2017",291200,null,"enganches",10,1],[0,"VOLKSWAGEN TRANSPORTER 2017-2025",291200,null,"enganches",10,1],[0,"VOLKSWAGEN TOUAREG 2017-2025",291200,null,"enganches",10,1],[0,"VOLKSWAGEN CRAFTER 2016-2025",291200,null,"enganches",10,1],[0,"VOLKSWAGEN GOLF",291200,null,"enganches",10,1],[0,"VOLKSWAGEN FOX 1990-2025",291200,null,"enganches",10,1],[0,"VOLKSWAGEN CALIFORNIA 2006-2025",291200,null,"enganches",10,1],[0,"VOLKSWAGEN SAVEIRO 2018-2025",291200,null,"enganches",10,1],[0,"VOLKSWAGEN POLO",291200,null,"enganches",10,1],[0,"VOLKSWAGEN TAOS 2017-2025",291200,null,"enganches",10,1],[0,"VOLKSWAGEN TIGUAN 2017-2025",291200,null,"enganches",10,1],[0,"VOLKSWAGEN T-CROSS 2018-2025",291200,null,"enganches",10,1],[0,"VOLKSWAGEN AMAROK 2012-2025",291200,null,"enganches",10,1],[0,"VOLKSWAGEN VIRTUS",291200,null,"enganches",10,1],[0,"TOYOTA 4RUNNER 2025-2025",291200,null,"enganches",10,1],[0,"TOYOTA TUNDRA 2010-2025",291200,null,"enganches",10,1],[0,"TOYOTA PRADO 2019-2025",291200,null,"enganches",10,1],[0,"TOYOTA TACOMA",291200,null,"enganches",10,1],[0,"TOYOTA LAND CRUISER 2016-2015",291200,null,"enganches",10,1],[0,"TOYOTA FORTUNER 2015-2025",291200,null,"enganches",10,1],[0,"TOYOTA YARIS 2023-2025",291200,null,"enganches",10,1],[0,"TOYOTA COROLLA 2021-2025",291200,null,"enganches",10,1],[0,"TOYOTA RAV4 2008-2018",291200,null,"enganches",10,1],[0,"TOYOTA HILUX 2005-2020",291200,null,"enganches",10,1],[0,"TOYOTA RAIZE",291200,null,"enganches",10,1],[0,"TESLA MODEL Y 2020-2025",332800,null,"enganches",10,1],[0,"TESLA MODEL 3 2019-2025",332800,null,"enganches",10,1],[0,"SUZUKI FRONX",291200,null,"enganches",10,1],[0,"SUZUKI SPRESSO",291200,null,"enganches",10,1],[0,"SUZUKI XL7",291200,null,"enganches",10,1],[0,"SUZUKI ALTO",291200,null,"enganches",10,1],[0,"SUZUKI CELORIO",291200,null,"enganches",10,1],[0,"SUZUKI BALENO",291200,null,"enganches",10,1],[0,"SUZUKI JIMNY 2018-2025",291200,null,"enganches",10,1],[0,"SUZUKI SWIFT 2023-2025",291200,null,"enganches",10,1],[0,"SUZUKI S-CROSS 2023-2025",291200,null,"enganches",10,1],[0,"SUZUKI GRAND NOMADE 2022-2025",291200,null,"enganches",10,1],[0,"SUZUKI GRAND VITARA 2023-2025",291200,null,"enganches",10,1],[0,"SUZUKI VITARA 2023-2025",291200,null,"enganches",10,1],[0,"SUBARU IMPREZA 2004-2025",291200,null,"enganches",10,1],[0,"SUBARU LEGACY 2021-2025",291200,null,"enganches",10,1],[0,"SUBARU XV 2021+",291200,null,"enganches",10,1],[0,"SUBARU OUTBACK 2021-2025",291200,null,"enganches",10,1],[0,"SUBARU FORESTER 2004-2014",291200,null,"enganches",10,1],[0,"SUBARU EVOLTIS 2023-2025",291200,null,"enganches",10,1],[0,"SUBARU TRIBECA 2021-2025",291200,null,"enganches",10,1],[0,"SUBARU WRX 2021-2025",291200,null,"enganches",10,1],[0,"SUBARU CROSSTREK 2008-2025",291200,null,"enganches",10,1],[0,"SSANGYONG REXTON 2015-2025",291200,null,"enganches",10,1],[0,"SSANGYONG TORRES 2003-2006",291200,null,"enganches",10,1],[0,"SSANGYONG ACTYON SPORTS 2005-2012",291200,null,"enganches",10,1],[0,"SSANGYONG ACTYON 2020-2025",291200,null,"enganches",10,1],[0,"SSANGYONG KYRON 2020-2025",291200,null,"enganches",10,1],[0,"SSANGYONG KORANDO 2005-2014",291200,null,"enganches",10,1],[0,"SSANGYONG GRAND MUSSO",291200,null,"enganches",10,1],[0,"SSANGYONG MUSSO 2010-2019",291200,null,"enganches",10,1],[0,"SKODA OCTAVIA VRS",291200,null,"enganches",10,1],[0,"SKODA FABIA",291200,null,"enganches",10,1],[0,"SKODA SCALA",291200,null,"enganches",10,1],[0,"SKODA KAMIQ",291200,null,"enganches",10,1],[0,"SKODA KAROQ",291200,null,"enganches",10,1],[0,"SKODA KODIAQ",291200,null,"enganches",10,1],[0,"SKODA ELROQ",311990,null,"enganches",10,1],[0,"SKODA ENYAQ",311990,null,"enganches",10,1],[0,"SKODA OCTAVIA",291200,null,"enganches",10,1],[0,"SEAT TERRACO",291200,null,"enganches",10,1],[0,"SEAT ATECA",291200,null,"enganches",10,1],[0,"SEAT IBIZA",291200,null,"enganches",10,1],[0,"SEAT ARONA",291200,null,"enganches",10,1],[0,"RENAULT ARKANA",291200,null,"enganches",10,1],[0,"RENAULT LOGAN",291200,null,"enganches",10,1],[0,"RENAULT KOLEOS 2008-2025",291200,null,"enganches",10,1],[0,"RENAULT KWID",291200,null,"enganches",10,1],[0,"RENAULT OROCH 2016-2025",291200,null,"enganches",10,1],[0,"RENAULT ALASKAN 2010-2025",291200,null,"enganches",10,1],[0,"RENAULT DUSTER 2010-2020",291200,null,"enganches",10,1],[0,"RANGE ROVER VELAR 2017-2025",332800,null,"enganches",10,1],[0,"RANGE ROVER SPORT 2005-2025",332800,null,"enganches",10,1],[0,"RANGE ROVER EVOQUE 2011-2021",332800,null,"enganches",10,1],[0,"RAM NITRO 2012-2025",291200,null,"enganches",10,1],[0,"RAM JOURNEY 2013-2025",291200,null,"enganches",10,1],[0,"RAM DURANGO 2013-2025",291200,null,"enganches",10,1],[0,"RAM DAKOTA 2006-2012",291200,null,"enganches",10,1],[0,"RAM V700 CITY",291200,null,"enganches",10,1],[0,"RAM RAMPAGE 2023-2025",291200,null,"enganches",10,1],[0,"RAM 2500",291200,null,"enganches",10,1],[0,"RAM 1500 2014-2025",291200,null,"enganches",10,1],[0,"RAM 1000 2022-2025",291200,null,"enganches",10,1],[0,"RAM 700 2020-2025",291200,null,"enganches",10,1],[0,"PORSCHE CAYENNE",332800,null,"enganches",10,1],[0,"PORSCHE MACAN 2017-2025",332800,null,"enganches",10,1],[0,"PEUGEOT BOXER 2021-2025",291200,null,"enganches",10,1],[0,"PEUGEOT EXPERT",291200,null,"enganches",10,1],[0,"PEUGEOT RIFTER",291200,null,"enganches",10,1],[0,"PEUGEOT 208",291200,null,"enganches",10,1],[0,"PEUGEOT 308 2008-2025",291200,null,"enganches",10,1],[0,"PEUGEOT 301",291200,null,"enganches",10,1],[0,"PEUGEOT LANDTREK 2002-2025",291200,null,"enganches",10,1],[0,"PEUGEOT 5008",291200,null,"enganches",10,1],[0,"PEUGEOT 4008 2012-2017",291200,null,"enganches",10,1],[0,"PEUGEOT 3008 2008-2025",291200,null,"enganches",10,1],[0,"PEUGEOT 2008 2013-2025",291200,null,"enganches",10,1],[0,"PEUGEOT PARTNER 2008-2017",291200,null,"enganches",10,1],[0,"PEUGEOT TRAVELLER",291200,null,"enganches",10,1],[0,"OPEL MOKKA 2012-2025",291200,null,"enganches",10,1],[0,"OPEL COMBO 2012-2025",291200,null,"enganches",10,1],[0,"OPEL CORSA 2012-2025",291200,null,"enganches",10,1],[0,"OPEL GRANDLAND 2012-2025",291200,null,"enganches",10,1],[0,"OPEL CROSSLAND 2012-2025",291200,null,"enganches",10,1],[0,"NISSAN SENTRA",291200,null,"enganches",10,1],[0,"NISSAN TERRANO 2009-2015",291200,null,"enganches",10,1],[0,"NISSAN NAVARA 2016-2025",291200,null,"enganches",10,1],[0,"NISSAN PATROL 2024-2025",291200,null,"enganches",10,1],[0,"NISSAN KICKS 2016-2025",291200,null,"enganches",10,1],[0,"NISSAN VERSA 2019-2025",291200,null,"enganches",10,1],[0,"NISSAN QASHQAI 2010-2025",291200,null,"enganches",10,1],[0,"NISSAN D22 2010-2025",291200,null,"enganches",10,1],[0,"NISSAN X-TRAIL 2023-2025",291200,null,"enganches",10,1],[0,"NISSAN NP300",291200,null,"enganches",10,1],[0,"NISSAN JUKE 2021-2025",291200,null,"enganches",10,1],[0,"NISSAN MURANO 2014-2025",291200,null,"enganches",10,1],[0,"NISSAN PATHFINDER 2013-2025",291200,null,"enganches",10,1],[0,"MITSUBISHI ECLIPSE CROSS",291200,null,"enganches",10,1],[0,"MITSUBISHI XPANDER 2017-2025",291200,null,"enganches",10,1],[0,"MITSUBISHI ASX 2022-2025",291200,null,"enganches",10,1],[0,"MITSUBISHI MONTERO SPORT 2017-2025",291200,null,"enganches",10,1],[0,"MITSUBISHI MONTERO 2002-2016",291200,null,"enganches",10,1],[0,"MITSUBISHI OUTLANDER 2015-2025",291200,null,"enganches",10,1],[0,"MITSUBISHI L200 2024-2025",291200,null,"enganches",10,1],[0,"MG ZS ELECTRICO",311990,null,"enganches",10,1],[0,"MG MG 3 HIBRIDO",311990,null,"enganches",10,1],[0,"MG MG 4 ELECTRICO",311990,null,"enganches",10,1],[0,"MG MARVEL R",311990,null,"enganches",10,1],[0,"MG RX9",291200,null,"enganches",10,1],[0,"MG RX5 2019-2025",291200,null,"enganches",10,1],[0,"MG ONE",291200,null,"enganches",10,1],[0,"MG HS",291200,null,"enganches",10,1],[0,"MG ZX 2021-2026",291200,null,"enganches",10,1],[0,"MG ZS 2021-2025",291200,null,"enganches",10,1],[0,"MG GT",291200,null,"enganches",10,1],[0,"MG MG 5",291200,null,"enganches",10,1],[0,"MG MG 4",291200,null,"enganches",10,1],[0,"MG MG 3",291200,null,"enganches",10,1],[0,"MERCEDES-BENZ X CLASS 2017-2020",332800,null,"enganches",10,1],[0,"MERCEDES-BENZ VITO 2003-2025",332800,null,"enganches",10,1],[0,"MERCEDES-BENZ CLASE V 2003-2025",332800,null,"enganches",10,1],[0,"MERCEDES-BENZ CLASE C",332800,null,"enganches",10,1],[0,"MERCEDES-BENZ CLASE B 2005-2025",332800,null,"enganches",10,1],[0,"MERCEDES-BENZ CLASE A 1997-2025",332800,null,"enganches",10,1],[0,"MERCEDES-BENZ GLC 2015-2025",332800,null,"enganches",10,1],[0,"MERCEDES-BENZ GLA 2014-2025",332800,null,"enganches",10,1],[0,"MERCEDES-BENZ G400 2021-2025",332800,null,"enganches",10,1],[0,"MERCEDES-BENZ ML 2011-2025",332800,null,"enganches",10,1],[0,"MERCEDES-BENZ SPRINTER 2005-2025",332800,null,"enganches",10,1],[0,"MERCEDES-BENZ GLE 2015-2025",332800,null,"enganches",10,1],[0,"MAZDA BT-50 2013-2021",291200,null,"enganches",10,1],[0,"MAZDA 6 2012-2025",291200,null,"enganches",10,1],[0,"MAZDA 5 2005-2015",291200,null,"enganches",10,1],[0,"MAZDA 3 2014-2025",291200,null,"enganches",10,1],[0,"MAZDA 2 2016-2025",291200,null,"enganches",10,1],[0,"MAZDA CX-60 2022-2025",291200,null,"enganches",10,1],[0,"MAZDA CX-90 2023-2025",291200,null,"enganches",10,1],[0,"MAZDA CX-9 2007-2025",291200,null,"enganches",10,1],[0,"MAZDA CX-7 2009-2014",291200,null,"enganches",10,1],[0,"MAZDA CX-5 2012-2025",291200,null,"enganches",10,1],[0,"MAZDA MX-5",291200,null,"enganches",10,1],[0,"MAZDA CX-30 2020-2025",291200,null,"enganches",10,1],[0,"MAZDA CX-3 2015-2022",291200,null,"enganches",10,1],[0,"MAXUS EV80 2014-2025",291200,null,"enganches",10,1],[0,"MAXUS DELIVER 9 E 2023-2025",311990,null,"enganches",10,1],[0,"MAXUS DELIVER 3 E",311990,null,"enganches",10,1],[0,"MAXUS DELIVER 9",291200,null,"enganches",10,1],[0,"MAXUS DELIVER 3",291200,null,"enganches",10,1],[0,"MAXUS G10",291200,null,"enganches",10,1],[0,"MAXUS G90",291200,null,"enganches",10,1],[0,"MAXUS C35",291200,null,"enganches",10,1],[0,"MAXUS EUNIQ 6 2022-2025",291200,null,"enganches",10,1],[0,"MAXUS EUNIQ 5 2022-2025",311990,null,"enganches",10,1],[0,"MAXUS MIFA 9 2023-2025",291200,null,"enganches",10,1],[0,"MAXUS T90 EV 2023-2025",291200,null,"enganches",10,1],[0,"MAXUS T90 2023-2025",291200,null,"enganches",10,1],[0,"MAXUS T60 2017-2025",291200,null,"enganches",10,1],[0,"MAXUS T60 2017-2025",291200,null,"enganches",10,1],[0,"MAXUS D90 2023-2025",291200,null,"enganches",10,1],[0,"MAXUS D90 2023-2025",291200,null,"enganches",10,1],[0,"MAXUS D60",291200,null,"enganches",10,1],[0,"MAXUS D60",291200,null,"enganches",10,1],[0,"MASERATI LEVANTE 2016-2025",332800,null,"enganches",10,1],[0,"MASERATI LEVANTE 2016-2025",332800,null,"enganches",10,1],[0,"MAHINDRA XUV 500 2013-2025",291200,null,"enganches",10,1],[0,"MAHINDRA XUV 500 2013-2025",291200,null,"enganches",10,1],[0,"MAHINDRA XUV 300 2023-2025",291200,null,"enganches",10,1],[0,"MAHINDRA XUV 300 2023-2025",291200,null,"enganches",10,1],[0,"MAHINDRA SCORPIO 2007-2019",291200,null,"enganches",10,1],[0,"MAHINDRA SCORPIO 2007-2019",291200,null,"enganches",10,1],[0,"MAHINDRA PICK UP 2020-2025",291200,null,"enganches",10,1],[0,"LEXUS RX 450 2023-2025",332800,null,"enganches",10,1],[0,"LEXUS RX 350 2003-2009",332800,null,"enganches",10,1],[0,"LEXUS NX 2014-2021",332800,null,"enganches",10,1],[0,"LEXUS LX 570 2008-2021",332800,null,"enganches",10,1],[0,"LAND ROVER FREELANDER 2 2007-2014",332800,null,"enganches",10,1],[0,"LAND ROVER DISCOVERY SPORT 2016-2025",332800,null,"enganches",10,1],[0,"LAND ROVER DISCOVERY 4 2010-2015",332800,null,"enganches",10,1],[0,"LAND ROVER DISCOVERY 3 2004-2009",332800,null,"enganches",10,1],[0,"LAND ROVER DISCOVERY 2004-2021",332800,null,"enganches",10,1],[0,"KIA CARNIVAL 2014-2025",291200,null,"enganches",10,1],[0,"KIA MORNING 2023-2025",291200,null,"enganches",10,1],[0,"KIA FRONTIER 1998-2025",291200,null,"enganches",10,1],[0,"KIA K2700",291200,null,"enganches",10,1],[0,"KIA RIO 2011-2025",291200,null,"enganches",10,1],[0,"KIA SONET 2021-2025",291200,null,"enganches",10,1],[0,"KIA SOUL 2009-2019",291200,null,"enganches",10,1],[0,"KIA SORENTO 2010-2025",291200,null,"enganches",10,1],[0,"KIA SELTOS 2020-2025",291200,null,"enganches",10,1],[0,"KIA SPORTAGE 2009-2025",291200,null,"enganches",10,1],[0,"KIA K3 2024-2025",291200,null,"enganches",10,1],[0,"KIA TASMAN 2025-2026",291200,null,"enganches",10,1],[0,"KIA CARENS",291200,null,"enganches",10,1],[0,"KIA NIRO",311990,null,"enganches",10,1],[0,"KIA EV9 2024-2025",311990,null,"enganches",10,1],[0,"KIA EV6 2024-2025",311990,null,"enganches",10,1],[0,"KIA EV5 2024-2025",311990,null,"enganches",10,1],[0,"KIA SOLUTO 2024-2025",291200,null,"enganches",10,1],[0,"KIA SOLUTO 2019-2025",291200,null,"enganches",10,1],[0,"JMC TOURING ELECTRICO",311990,null,"enganches",10,1],[0,"JMC TOURING",291200,null,"enganches",10,1],[0,"JMC VIGUS ELECTRICO 2015-2025",311990,null,"enganches",10,1],[0,"JMC VIGUS 2015-2025",291200,null,"enganches",10,1],[0,"JMC GRAN AVENUE ELECTRICO 2021-2025",291200,null,"enganches",10,1],[0,"JMC GRAN AVENUE 2021-2025",291200,null,"enganches",10,1],[0,"JETOUR T2 HIBRIDO",311990,null,"enganches",10,1],[0,"JETOUR T2",291200,null,"enganches",10,1],[0,"JETOUR DASHING",291200,null,"enganches",10,1],[0,"JETOUR X70",291200,null,"enganches",10,1],[0,"JETOUR X50",291200,null,"enganches",10,1],[0,"JETOUR X90",291200,null,"enganches",10,1],[0,"JEEP GLADIATOR",291200,null,"enganches",10,1],[0,"JEEP WRANGLER 2020-2025",291200,null,"enganches",10,1],[0,"JEEP COMPASS 2017-2025",291200,null,"enganches",10,1],[0,"JEEP RENEGADE",291200,null,"enganches",10,1],[0,"JEEP CHEROKEE 2014-2025",291200,null,"enganches",10,1],[0,"JEEP COMMANDER 2011-2025",291200,null,"enganches",10,1],[0,"JEEP AVENGER",291200,null,"enganches",10,1],[0,"JAGUAR F-PACE 2016-2025",332800,null,"enganches",10,1],[0,"JAGUAR E-PACE 2018-2025",332800,null,"enganches",10,1],[0,"JAC IGNITE 30X ELECTRICO",311990,null,"enganches",10,1],[0,"JAC E-JS1 ELECTRICO",311990,null,"enganches",10,1],[0,"JAC SUNRAY 2010-2025",291200,null,"enganches",10,1],[0,"JAC X200 2015-2025",291200,null,"enganches",10,1],[0,"JAC REFINE",291200,null,"enganches",10,1],[0,"JAC T9 2024-2025",291200,null,"enganches",10,1],[0,"JAC T8 2020-2025",291200,null,"enganches",10,1],[0,"JAC T6 2014-2021",291200,null,"enganches",10,1],[0,"JAC JS8",291200,null,"enganches",10,1],[0,"JAC JS4",291200,null,"enganches",10,1],[0,"JAC JS2",291200,null,"enganches",10,1],[0,"INFINITI QX70 2013-2018",311990,null,"enganches",10,1],[0,"INFINITI QX60 2014-2022",311990,null,"enganches",10,1],[0,"INFINITI QX30 2016-2020",311990,null,"enganches",10,1],[0,"HYUNDAI VERACRUZ 2024-2025",291200,null,"enganches",10,1],[0,"HYUNDAI H1 2021-2025",291200,null,"enganches",10,1],[0,"HYUNDAI TUCSON 2021-2025",291200,null,"enganches",10,1],[0,"HYUNDAI SANTA FE 2019-2025",291200,null,"enganches",10,1],[0,"HYUNDAI TUCSON HIBRIDA",311990,null,"enganches",10,1],[0,"HYUNDAI NEW IONIQ-5",311990,null,"enganches",10,1],[0,"HYUNDAI NEW SANTA FE HIBRIDA",291200,null,"enganches",10,1],[0,"HYUNDAI NEW GRAND CRETA",291200,null,"enganches",10,1],[0,"HYUNDAI NEW CRETA",291200,null,"enganches",10,1],[0,"HYUNDAI ALL NEW INSTER",291200,null,"enganches",10,1],[0,"HYUNDAI PALISADE 2020-2023",291200,null,"enganches",10,1],[0,"HYUNDAI VERACRUZ 2007-2013",291200,null,"enganches",10,1],[0,"HYUNDAI STARIA 2022-2025",291200,null,"enganches",10,1],[0,"HYUNDAI VENUE",291200,null,"enganches",10,1],[0,"HYUNDAI PORTER",291200,null,"enganches",10,1],[0,"HYUNDAI SOLATI 2020-2025",291200,null,"enganches",10,1],[0,"HYUNDAI GRAND I10",291200,null,"enganches",10,1],[0,"HYUNDAI H1 1997-2020",291200,null,"enganches",10,1],[0,"HYUNDAI ACCENT",291200,null,"enganches",10,1],[0,"HYUNDAI ELANTRA",291200,null,"enganches",10,1],[0,"HYUNDAI KONA",311990,null,"enganches",10,1],[0,"HYUNDAI CRETA 2016-2025",291200,null,"enganches",10,1],[0,"HYUNDAI GALLOPER 1998-2006",291200,null,"enganches",10,1],[0,"HYUNDAI SANTA FE MQ4 2020-2025",291200,null,"enganches",10,1],[0,"HYUNDAI SANTA FE -2018",291200,null,"enganches",10,1],[0,"HYUNDAI TUCSON 2004-2020",291200,null,"enganches",10,1],[0,"HONDA PROLOGUE",291200,null,"enganches",10,1],[0,"HONDA PASSPORT",291200,null,"enganches",10,1],[0,"HONDA CRV HIBRIDA",311990,null,"enganches",10,1],[0,"HONDA HRV TOURING",291200,null,"enganches",10,1],[0,"HONDA ZRV",291200,null,"enganches",10,1],[0,"HONDA PILOT 2016-2025",291200,null,"enganches",10,1],[0,"HONDA HRV 1999-2025",291200,null,"enganches",10,1],[0,"HONDA CRV 2019-2025",291200,null,"enganches",10,1],[0,"HAVAL H6 HIBRIDA",311990,null,"enganches",10,1],[0,"HAVAL JOLION HIBRIDO",311990,null,"enganches",10,1],[0,"HAVAL JOLION 2021-2025",291200,null,"enganches",10,1],[0,"HAVAL DARGO",291200,null,"enganches",10,1],[0,"HAVAL H7",291200,null,"enganches",10,1],[0,"HAVAL H6 2015-2025",291200,null,"enganches",10,1],[0,"HAVAL H5 2010-2018",291200,null,"enganches",10,1],[0,"HAVAL H4 2017-2025",291200,null,"enganches",10,1],[0,"HAVAL H3 2009-2025",291200,null,"enganches",10,1],[0,"HAVAL H2 2014-2025",291200,null,"enganches",10,1],[0,"GREAT WALL ORA 03 ELECTRICO",311990,null,"enganches",10,1],[0,"GREAT WALL HOVER",291200,null,"enganches",10,1],[0,"GREAT WALL TANK 500",291200,null,"enganches",10,1],[0,"GREAT WALL TANK 300 2023-2025",291200,null,"enganches",10,1],[0,"GREAT WALL SAFE 2008-2009",291200,null,"enganches",10,1],[0,"GREAT WALL POER 2020-2025",291200,null,"enganches",10,1],[0,"GREAT WALL WINGLE 7 2018-2025",291200,null,"enganches",10,1],[0,"GREAT WALL WINGLE 6 2021-2025",291200,null,"enganches",10,1],[0,"GREAT WALL WINGLE 5 2010-2021",291200,null,"enganches",10,1],[0,"GEELY GX3 PRO",291200,null,"enganches",10,1],[0,"GEELY EX5",311990,null,"enganches",10,1],[0,"GEELY OKAVANGO",291200,null,"enganches",10,1],[0,"GEELY STAR RAY",291200,null,"enganches",10,1],[0,"GEELY CITYRAY",291200,null,"enganches",10,1],[0,"GEELY AZKARRA 2021-2025",291200,null,"enganches",10,1],[0,"GEELY GX8",291200,null,"enganches",10,1],[0,"GEELY COOLRAY 2021-2025",291200,null,"enganches",10,1],[0,"GAC EMPOW",291200,null,"enganches",10,1],[0,"GAC EMKOO HIBRIDO",311990,null,"enganches",10,1],[0,"GAC AIONY ES",311990,null,"enganches",10,1],[0,"GAC AIONY",311990,null,"enganches",10,1],[0,"GAC EMKOO",291200,null,"enganches",10,1],[0,"GAC EMZCOM",291200,null,"enganches",10,1],[0,"GAC GS8 2023-2025",291200,null,"enganches",10,1],[0,"GAC GS4 2022-2025",291200,null,"enganches",10,1],[0,"GAC GS3 2022-2025",291200,null,"enganches",10,1],[0,"FOTON CREW",291200,null,"enganches",10,1],[0,"FOTON V9",291200,null,"enganches",10,1],[0,"FOTON V7",291200,null,"enganches",10,1],[0,"FOTON CAMIONES",291200,null,"enganches",10,1],[0,"FOTON G9",291200,null,"enganches",10,1],[0,"FOTON G7 -2025",291200,null,"enganches",10,1],[0,"FOTON GRATOUR",291200,null,"enganches",10,1],[0,"FOTON VIEW",291200,null,"enganches",10,1],[0,"FOTON TUNLAND",291200,null,"enganches",10,1],[0,"FORD TRANSIT 2021-2025",291200,null,"enganches",10,1],[0,"FORD MAVERICK",291200,null,"enganches",10,1],[0,"FORD ESCAPE 2001-2025",291200,null,"enganches",10,1],[0,"FORD ECOSPORT 2014-2025",291200,null,"enganches",10,1],[0,"FORD EXPLORER 2011-2025",291200,null,"enganches",10,1],[0,"FORD TERRITORY 2020-2025",291200,null,"enganches",10,1],[0,"FORD BRONCO SPORT 2021-2025",291200,null,"enganches",10,1],[0,"FORD BRONCO 2021-2025",291200,null,"enganches",10,1],[0,"FORD F-150 RAPTOR",291200,null,"enganches",10,1],[0,"FORD F-150 2017-2025",291200,null,"enganches",10,1],[0,"FORD RANGER RAPTOR 2019-2025",291200,null,"enganches",10,1],[0,"FORD EDGE 2016-2025",291200,null,"enganches",10,1],[0,"FORD RANGER 2019-2025",291200,null,"enganches",10,1],[0,"FORD EXPEDITION",291200,null,"enganches",10,1],[0,"FIAT 500-E",311990,null,"enganches",10,1],[0,"FIAT 600-E",311990,null,"enganches",10,1],[0,"FIAT DUCATO 2004-2025",291200,null,"enganches",10,1],[0,"FIAT UNO WAY",291200,null,"enganches",10,1],[0,"FIAT FASTBACK 2016-2020",291200,null,"enganches",10,1],[0,"FIAT 500 2008-2025",291200,null,"enganches",10,1],[0,"FIAT 600",291200,null,"enganches",10,1],[0,"FIAT TORO",291200,null,"enganches",10,1],[0,"FIAT CRONOS",291200,null,"enganches",10,1],[0,"FIAT PULSE",291200,null,"enganches",10,1],[0,"FIAT STRADA",291200,null,"enganches",10,1],[0,"DONGFENG T5 EVO",291200,null,"enganches",10,1],[0,"DONGFENG T5 L",291200,null,"enganches",10,1],[0,"DONGFENG AEOLUS GS CROSS",291200,null,"enganches",10,1],[0,"DONGFENG T5 HEUV HIBRIDO",291200,null,"enganches",10,1],[0,"DONGFENG MAGE",291200,null,"enganches",10,1],[0,"DONGFENG S50",291200,null,"enganches",10,1],[0,"DONGFENG T5",291200,null,"enganches",10,1],[0,"DONGFENG AEOLUS Y3",291200,null,"enganches",10,1],[0,"DONGFENG SX6",291200,null,"enganches",10,1],[0,"DEEPAL S07",291200,null,"enganches",10,1],[0,"DFSK SERES 3 ELECTRICO",291200,null,"enganches",10,1],[0,"DFSK CARGO VAN ELECTRICO",291200,null,"enganches",10,1],[0,"DFSK CARGO VAN",291200,null,"enganches",10,1],[0,"DFSK CARGO BOX",291200,null,"enganches",10,1],[0,"DFSK TRUCK CABINA DOBLE",291200,null,"enganches",10,1],[0,"DFSK ALL NEW PICK UP Z9",291200,null,"enganches",10,1],[0,"DFSK 600 PHEV",291200,null,"enganches",10,1],[0,"DFSK RICH 2020-2025",291200,null,"enganches",10,1],[0,"DFSK TRUCK CABINA SIMPLE",291200,null,"enganches",10,1],[0,"DFSK D1",291200,null,"enganches",10,1],[0,"DFSK SERES 3",291200,null,"enganches",10,1],[0,"DFSK 500 2023-2025",291200,null,"enganches",10,1],[0,"DFSK 560 2019-2025",291200,null,"enganches",10,1],[0,"DFSK 580 2019-2025",291200,null,"enganches",10,1],[0,"DFSK 600",291200,null,"enganches",10,1],[0,"CUPRA TERRAMAR",311990,null,"enganches",10,1],[0,"CUPRA NUEVO LEÓN",311990,null,"enganches",10,1],[0,"CUPRA TAVASCAN",311990,null,"enganches",10,1],[0,"CUPRA FORMENTOR E-HYBRID",311990,null,"enganches",10,1],[0,"CUPRA FORMENTOR 2020-2025",311990,null,"enganches",10,1],[0,"CITROËN C3 AIR CROSS",291200,null,"enganches",10,1],[0,"CITROËN JUMPER 2004-2025",291200,null,"enganches",10,1],[0,"CITROËN JUMPY",291200,null,"enganches",10,1],[0,"CITROËN BASALT",291200,null,"enganches",10,1],[0,"CITROËN C-ELYSÉE",291200,null,"enganches",10,1],[0,"CITROËN BERLINGO 2002-2025",291200,null,"enganches",10,1],[0,"CITROËN C5 2019-2025",291200,null,"enganches",10,1],[0,"CITROËN C4 2006-2018",291200,null,"enganches",10,1],[0,"CITROËN C3 2017-2025",291200,null,"enganches",10,1],[0,"CITROËN SPACETOURER",291200,null,"enganches",10,1],[0,"CHRYSLER CARAVAN 2008-2025",291200,null,"enganches",10,1],[0,"CHEVROLET BLAZER RS EV",311990,null,"enganches",10,1],[0,"CHEVROLET EQUINOX EV",311990,null,"enganches",10,1],[0,"CHEVROLET BOLT EUV",311990,null,"enganches",10,1],[0,"CHEVROLET E-SPARK",311990,null,"enganches",10,1],[0,"CHEVROLET SPARK",291200,null,"enganches",10,1],[0,"CHEVROLET ONLX",291200,null,"enganches",10,1],[0,"CHEVROLET SPIN",291200,null,"enganches",10,1],[0,"CHEVROLET PRISMA",291200,null,"enganches",10,1],[0,"CHEVROLET S10",291200,null,"enganches",10,1],[0,"CHEVROLET ORLANDO 2011-2016",291200,null,"enganches",10,1],[0,"CHEVROLET SALL",291200,null,"enganches",10,1],[0,"CHEVROLET SUBURBAN",291200,null,"enganches",10,1],[0,"CHEVROLET TAHOE",291200,null,"enganches",10,1],[0,"CHEVROLET ZAFIRA 2012-2025",291200,null,"enganches",10,1],[0,"CHEVROLET COLORADO 2013-2025",291200,null,"enganches",10,1],[0,"CHEVROLET N400",291200,null,"enganches",10,1],[0,"CHEVROLET N300",291200,null,"enganches",10,1],[0,"CHEVROLET D-MAX 2013-2021",291200,null,"enganches",10,1],[0,"CHEVROLET TRAVERSE",291200,null,"enganches",10,1],[0,"CHEVROLET BLAZER 2002-2025",291200,null,"enganches",10,1],[0,"CHEVROLET EQUINOX 2005-2021",291200,null,"enganches",10,1],[0,"CHEVROLET MONTANA 2023-2025",291200,null,"enganches",10,1],[0,"CHEVROLET LUV",291200,null,"enganches",10,1],[0,"CHEVROLET SILVERADO",291200,null,"enganches",10,1],[0,"CHEVROLET CAPTIVA 2017-2025",291200,null,"enganches",10,1],[0,"CHEVROLET GROOVE",291200,null,"enganches",10,1],[0,"CHEVROLET TRACKER 2013-2025",291200,null,"enganches",10,1],[0,"CHEVROLET CAMARO 2010-2023",291200,null,"enganches",10,1],[0,"CHERY TIGGO 9",291200,null,"enganches",10,1],[0,"CHERY TIGGO 8 2020-2025",291200,null,"enganches",10,1],[0,"CHERY TIGGO 7 2021-2025",291200,null,"enganches",10,1],[0,"CHERY TIGGO 4",291200,null,"enganches",10,1],[0,"CHERY TIGGO 3",291200,null,"enganches",10,1],[0,"CHERY TIGGO 2",291200,null,"enganches",10,1],[0,"CHANGAN M201",291200,null,"enganches",10,1],[0,"CHANGAN MS201",291200,null,"enganches",10,1],[0,"CHANGAN MD201",291200,null,"enganches",10,1],[0,"CHANGAN STAR TRUCK",291200,null,"enganches",10,1],[0,"CHANGAN ALSVIN",291200,null,"enganches",10,1],[0,"CHANGAN X7",291200,null,"enganches",10,1],[0,"CHANGAN CX70 2018-2025",291200,null,"enganches",10,1],[0,"CHANGAN HUNTER 2020-2025",291200,null,"enganches",10,1],[0,"CHANGAN CS55",291200,null,"enganches",10,1],[0,"CHANGAN CS35",291200,null,"enganches",10,1],[0,"CHANGAN CS15",291200,null,"enganches",10,1],[0,"CHANGAN UNI-T",291200,null,"enganches",10,1],[0,"CHANGAN UNI-K",291200,null,"enganches",10,1],[0,"BYD SHARK",291200,null,"enganches",10,1],[0,"BYD TANG 2021-2025",291200,null,"enganches",10,1],[0,"BYD YUAN PLUS 2022-2025",291200,null,"enganches",10,1],[0,"BYD DOLPHIN",291200,null,"enganches",10,1],[0,"BYD SEAL",291200,null,"enganches",10,1],[0,"BYD HAN",291200,null,"enganches",10,1],[0,"BYD SONG",291200,null,"enganches",10,1],[0,"BMW M135",332800,null,"enganches",10,1],[0,"BMW SERIE 7",332800,null,"enganches",10,1],[0,"BMW SERIE 5",332800,null,"enganches",10,1],[0,"BMW SERIE 3",332800,null,"enganches",10,1],[0,"BMW SERIE 1",332800,null,"enganches",10,1],[0,"BMW X7",332800,null,"enganches",10,1],[0,"BMW X6 2008-2025",332800,null,"enganches",10,1],[0,"BMW X5 2000-2025",332800,null,"enganches",10,1],[0,"BMW X4 2014-2025",332800,null,"enganches",10,1],[0,"BMW X3 2005-2025",332800,null,"enganches",10,1],[0,"BMW X2 2017-2025",332800,null,"enganches",10,1],[0,"BMW X1 2009-2025",332800,null,"enganches",10,1],[0,"BAIC ALL NEW X7",291200,null,"enganches",10,1],[0,"BAIC X55",291200,null,"enganches",10,1],[0,"BAIC X35",291200,null,"enganches",10,1],[0,"BAIC GJ40 2023-2025",291200,null,"enganches",10,1],[0,"AUDI E-TRON",332800,null,"enganches",10,1],[0,"AUDI A6 1997-2025",332800,null,"enganches",10,1],[0,"AUDI A5 2007-2025",332800,null,"enganches",10,1],[0,"AUDI A4 2006-2025",332800,null,"enganches",10,1],[0,"AUDI A3 2006-2025",332800,null,"enganches",10,1],[0,"AUDI A1",332800,null,"enganches",10,1],[0,"AUDI Q8 2024 +",332800,null,"enganches",10,1],[0,"AUDI Q7 2006-2025",332800,null,"enganches",10,1],[0,"AUDI Q6",332800,null,"enganches",10,1],[0,"AUDI Q5 2008-2025",332800,null,"enganches",10,1],[0,"AUDI Q4 2010-2025",332800,null,"enganches",10,1],[0,"AUDI Q3 SPORTBACK 2018-2025",332800,null,"enganches",10,1],[0,"AUDI Q3 2011-2025",332800,null,"enganches",10,1],[0,"AUDI Q2 2016-2025",332800,null,"enganches",10,1]];
+const CATS = {enganches:"Enganches y accesorios",carros:"Carros de arrastre",pickup:"Tapas y lonas",barras:"Barras y portaequipaje",bicis:"Portabicicletas",ruedas:"Llantas y neumáticos",camping:"Camping",offroad:"Off road a pedido",mineria:"Minería"};
+const ICON = {enganches:"i-hitch",carros:"i-trailer",offroad:"i-bumper",pickup:"i-cover",barras:"i-rack",bicis:"i-bike",ruedas:"i-tire",mineria:"i-mine",camping:"i-tent"};
+const ILL = {enganches:"enganches",carros:"carros",pickup:"pickup",barras:"barras",bicis:"bicis",ruedas:"ruedas",mineria:"mineria",offroad:"offroad",camping:"carros"};
+// Catálogo real de carvan.cl (762 productos, 17-dic-2026). Precios IVA incluido.
+const PRODUCTS = RAW.map((r,i)=>({id: r[0]||100000+i, wpid:r[0], name:r[1], price:r[2], old:r[3], cat:r[4], img: U+IMG[r[5]], stock:r[6],
+  rm: r[4]==="enganches" && /^[A-Z]/.test(r[1]) && !/RÓTULA|ENCHUFE|SOPORTE|PASADOR|TUBO|COLOSO|CANASTO/.test(r[1]),
+  tag: r[3]?"Oferta":(r[6]?"":"Agotado"), desc:"", feat:[]}));
+PRODUCTS.push(
+ {id:900001,name:"Bumper trasero con porta rueda (fabricación a pedido)",price:null,cat:"offroad",tag:"A pedido",desc:"Bumper trasero 4x4 con brazo porta rueda, fabricado en nuestra metalúrgica para tu camioneta.",feat:["Fabricación a medida","Receptor de enganche integrado","Cotización según modelo"]},
+ {id:900002,name:"Bumper delantero 4x4 (fabricación a pedido)",price:null,cat:"offroad",tag:"A pedido",desc:"Bumper delantero con base para winche, fabricado a medida.",feat:["Fabricación a medida","Base para winche"]});
+const BRAND_ALIASES = {"Audi":["AUDI"],"BAIC":["BAIC"],"BMW":["BMW"],"Brilliance":["BRILLIANCE"],"BYD":["BYD"],"Changan":["CHANGAN"],"Chery":["CHERY"],"Chevrolet":["CHEVROLET","CHEVOLET"],"Chrysler":["CHRYSLER"],"Citroën":["CITROËN","CITROEN"],"Cupra":["CUPRA"],"Deepal":["DEEPAL"],"DFSK":["DFSK"],"Dongfeng":["DONGFENG"],"Exeed":["EXEED"],"Fiat":["FIAT"],"Ford":["FORD"],"Foton":["FOTON"],"GAC":["GAC"],"Geely":["GEELY"],"Great Wall":["GREAT WALL"],"Haval":["HAVAL"],"Honda":["HONDA"],"Hyundai":["HYUNDAI"],"Infiniti":["INFINITI"],"JAC":["JAC"],"Jaecoo":["JAECOO"],"Jaguar":["JAGUAR"],"Jeep":["JEEP"],"Jetour":["JETOUR"],"JMC":["JMC"],"Kaiyi":["KAIYI"],"Kia":["KIA"],"Land Rover":["LAND ROVER"],"Lexus":["LEXUS"],"Livan":["LIVAN"],"Mahindra":["MAHINDRA"],"Maserati":["MASERATI"],"Maxus":["MAXUS"],"Mazda":["MAZDA"],"Mercedes-Benz":["MERCEDES-BENZ","MERCEDES"],"MG":["MG"],"Mini":["MINI"],"Mitsubishi":["MITSUBISHI"],"Nissan":["NISSAN"],"Omoda":["OMODA"],"Opel":["OPEL"],"Peugeot":["PEUGEOT"],"Porsche":["PORSCHE"],"RAM":["RAM"],"Range Rover":["RANGE ROVER"],"Renault":["RENAULT"],"Riddara":["RIDDARA"],"Seat":["SEAT"],"Skoda":["SKODA"],"SsangYong":["SSANGYONG"],"Subaru":["SUBARU"],"Suzuki":["SUZUKI"],"Tesla":["TESLA"],"Toyota":["TOYOTA"],"Volkswagen":["VOLKSWAGEN"],"Volvo":["VOLVO"],"ZX":["ZX"]};
+const BRANDS = Object.keys(BRAND_ALIASES);
+const LOGOS = [];
+const norm = s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
+const compact = s=>norm(s).replace(/[^A-Z0-9]/g,"");
+function findBrand(nameN, brand){
+ for(const a of BRAND_ALIASES[brand]){ const re=new RegExp("(^|[^A-Z0-9])"+norm(a).replace(/[-]/g,"\\-")+"(?![A-Z0-9])"); const m=re.exec(nameN); if(m) return {a:norm(a),pos:m.index+m[1].length}; }
+ return null;
+}
+function yearRange(n){
+ let m=n.match(/((?:19|20)\d{2})\s*-\s*((?:19|20)\d{2,3})\b/); if(m){let a=+m[1],b=+m[2]; if(b>2100)b=+(m[2].slice(0,2)+m[2].slice(-2)); return [Math.min(a,b),Math.max(a,b)];}
+ m=n.match(/((?:19|20)\d{2})\s*\+/); if(m) return [+m[1],2100];
+ m=n.match(/(?:^|\s)-\s*((?:19|20)\d{2})/); if(m) return [1980,+m[1]];
+ m=n.match(/\b((?:19|20)\d{2})\b/); if(m) return [+m[1],+m[1]];
+ return null;
+}
+function extractModel(n,hit){
+ let rest=n.slice(hit.pos+hit.a.length).trim();
+ rest=(" "+rest).split(/\s(?=(?:19|20)\d{2})|\s-\s?|\s\(|\s\+|\sCAB\b|\sCABINA\b|\sCON\b|\sSIN\b|\sDOBLE\b|\sSIMPLE\b|\sPARA\b|,/)[0].trim();
+ return rest.split(/\s+/).slice(0,3).join(" ").replace(/[-.]+$/,"");
+}
+const LOWER=new Set(["PARA","CON","SIN","DE","Y","EN","X","O","DEL","LA","EL","AL","A"]);
+function pretty(s){return s.split(/(\s+)/).map((w,i)=>{ if(/^\s+$/.test(w))return w; const u=w.toUpperCase();
+ if(/\d/.test(w) || /^(BMW|JAC|JMC|MG|GAC|BYD|DFSK|RAM|BT-50|CX-\d+|XUV|ZX|RV|ATV|AT|MT|EV|SUV|L200|NP300|D22|T6|T8|T9|T60|T90|D60|D90|G10|G90|C35|HRV|CRV|ZRV|TM700|LB|MM|LTS|CM|II|III|4X4|E-TRON)$/.test(u)) return w;
+ if(i>0 && LOWER.has(u)) return w.toLowerCase();
+ return w.charAt(0)+w.slice(1).toLowerCase(); }).join("");}
+PRODUCTS.forEach(p=>{p.n=norm(p.name);p.c=compact(p.name);p.yr=yearRange(p.n);
+ p.name = (p.rm ? "Enganche americano para " : "") + pretty(p.name); });
+(function(){const seen=new Set();for(let i=PRODUCTS.length-1;i>=0;i--){const k=PRODUCTS[i].name+"|"+PRODUCTS[i].price;if(seen.has(k))PRODUCTS.splice(i,1);else seen.add(k);}})();
+let finder=null, limit=24;
+function ill(c){return `<svg class="ill" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#x-${ILL[c]||"carros"}"/></svg>`}
+function real(src,alt){ if(!src) return ""; const t=src.replace(/\.png$/,"-300x300.png");
+ return `<img class="real" src="${t}" data-full="${src}" alt="${alt}" loading="lazy" onload="this.classList.add('ok')" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}else{this.remove()}">`}
+
+const POSTS = [
+ {id:"enganche",cat:"enganches",img:U+"2025/05/1-300x300.png",date:"Guía · 6 min",title:"¿Qué enganche necesita mi camioneta? Guía completa",ex:"Capacidad de arrastre, tipos de bola y receptor, y por qué la instalación importa tanto como el enganche."},
+ {id:"patente",cat:"carros",img:U+"2025/07/Carro-de-Arrastre-Romano.png",date:"Trámites · 5 min",title:"Cómo sacar patente y revisión técnica de un carro de arrastre",ex:"Los papeles que necesitas para circular tranquilo y cómo te ayudamos con el trámite."},
+ {id:"tapas",cat:"pickup",img:U+"2025/08/TAPA-RETRACTIL-ELECTRICA-300x300.png",date:"Comparativa · 4 min",title:"Tapa plegable, retráctil o lona marítima: ¿cuál conviene?",ex:"Seguridad, precio, peso y uso diario. Te ayudamos a elegir según cómo usas tu pick-up."},
+ {id:"bumper",cat:"offroad",icon:"i-bumper",date:"Off road · 5 min",title:"Bumper trasero con porta rueda: ventajas para tu 4x4",ex:"Más espacio en la tolva, mejor ángulo de salida y protección real en el barro."},
+ {id:"bicis",cat:"bicis",img:U+"2025/08/PORTABICICLETAS-ENGANCHE-AMERICANO-PARA-4-BICICLETAS.png",date:"Guía · 3 min",title:"Portabicicletas de enganche vs. de techo",ex:"Cuál es más seguro, cuál gasta menos combustible y cuál te conviene si tienes e-bike."},
+ {id:"neumaticos",cat:"ruedas",img:U+"2025/07/NEUMATICOS-MIRAGE-TIRES-MR-AT172-265-70R17-300x300.png",date:"Guía · 4 min",title:"Neumáticos AT vs. de ruta para tu camioneta",ex:"Cuándo conviene un all terrain y qué medida elegir sin perder confort en carretera."}
+];
+const ARTICLE = {
+ enganche:`<span class="tag">Guía</span><h2>¿Qué enganche necesita mi camioneta?</h2>
+ <p>Elegir un enganche no es solo comprar una bola. El enganche transmite toda la fuerza del carro al chasis de tu vehículo, así que un modelo mal elegido o mal instalado puede dañar la estructura o soltarse en la ruta.</p>
+ <h3>1. Revisa la capacidad de arrastre de tu vehículo</h3>
+ <p>Cada fabricante define cuánto peso puede arrastrar tu vehículo con y sin freno en el carro. Lo encuentras en el manual o en la ficha técnica. Nunca superes ese valor, aunque el enganche aguante más.</p>
+ <h3>2. Elige el tipo de enganche</h3>
+ <ul><li><b>Enganche americano con receptor:</b> permite cambiar la bola, el portabicicletas o accesorios. Es el más versátil.</li><li><b>Enganche fijo:</b> más simple, pensado para un solo uso.</li><li><b>Integrado al bumper trasero:</b> ideal en 4x4, combina protección y arrastre.</li></ul>
+ <h3>3. Conexión eléctrica</h3>
+ <p>Las luces del carro deben funcionar igual que las de tu vehículo: freno, intermitentes y posición. Una mala conexión es una de las fallas más comunes.</p>
+ <h3>4. Instálalo con profesionales</h3>
+ <p>Un enganche debe ir apernado en los puntos de anclaje del chasis. En Carvan fabricamos el enganche para tu marca y modelo, y lo instalamos en nuestro taller.</p>
+ <div class="cta"><b>¿No sabes cuál te sirve?</b><br>Mándanos marca, modelo y año por WhatsApp y te decimos al tiro.<br><br><a class="btn btn-d" href="https://wa.me/${WA}" target="_blank">Consultar por WhatsApp</a></div>`
+};
+
+let cart = [];
+let curCat = "todos";
+
+function el(id){return document.getElementById(id)}
+function money(p){return "$"+p.toLocaleString("es-CL")}
+function fmt(p){return p==null?"Consultar precio":money(p)}
+function priceHTML(p){if(p.price==null)return `<span class="price">${p.tag==='A pedido'?'Cotizar fabricación':'Consultar precio'}</span>`;return `<span class="price on">${p.from?'<small>Desde </small>':''}${money(p.price)}${p.old?`<span class="old">${money(p.old)}</span>`:''}</span>`}
+function pic(p){return ill(p.cat)+real(p.img,p.name+" - Carvan")}
+
+function buildFilters(){
+ const f = el("filters");
+ const all = [["todos","Todos"],...Object.entries(CATS)];
+ f.insertAdjacentHTML("afterbegin", all.map(([k,v])=>`<button class="chip${k===curCat?' on':''}" data-c="${k}" onclick="setCat('${k}')">${v}</button>`).join(""));
+}
+function setCat(c){
+ curCat=c; finder=null; limit=24; el("fRes").innerHTML="";
+ document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
+ render();
+}
+function card(p){return `
+  <article class="card">
+   <div class="img${p.img?' ph':''}">${p.tag?`<span class="lbl">${p.tag}</span>`:""}${pic(p)}</div>
+   <div class="body">
+    <span class="cat-n">${CATS[p.cat]||""}</span>
+    <h3>${p.name}</h3>
+    ${priceHTML(p)}
+    ${p.note?`<small style="color:#8a4b00">${p.note}</small>`:""}
+    <div class="acts"><button class="see" onclick="openProd(${p.id})">Ver</button><button class="add" onclick="add(${p.id})">${p.price!=null?"Agregar":"Cotizar"}</button></div>
+   </div>
+  </article>`}
+function render(){
+ const q = compact(el("q").value);
+ let list = finder ? finder : PRODUCTS.filter(p=>(curCat==="todos"||p.cat===curCat)&&(!q||p.c.includes(q)));
+ if(!finder && curCat==="todos" && !q){ list = list.filter(p=>p.cat!=="enganches").concat(list.filter(p=>p.cat==="enganches")); }
+ const total=list.length;
+ el("grid").innerHTML = total? list.slice(0,limit).map(card).join("") : `<p style="color:var(--muted)">No encontramos eso publicado, pero probablemente lo fabricamos. <a href="#contacto" style="text-decoration:underline">Cotízalo aquí</a>.</p>`;
+ el("more").innerHTML = total>limit ? `<button class="btn btn-d" onclick="limit+=24;render()">Ver más (${total-limit} restantes)</button>` : "";
+ el("count").textContent = total ? `${total} producto${total===1?"":"s"}` : "";
+}
+function findFor(){
+ const b=el("fBrand").value, m=el("fModel").value.trim(), y=+el("fYear").value||0, t=el("fNeed").value;
+ if(!b){ el("fRes").innerHTML="Elige la marca de tu vehículo."; return; }
+ const toks=m.split(/\s+/).map(compact).filter(Boolean);
+ const res=[];
+ PRODUCTS.forEach(p=>{
+  const hit=findBrand(p.n,b); if(!hit) return;
+  if(toks.some(k=>!p.c.includes(k))) return;
+  if(t && p.cat!==t) return;
+  let note="";
+  if(y){ if(p.yr){ if(y<p.yr[0]||y>p.yr[1]) return; } else note="Confirma el año con nosotros"; }
+  res.push(Object.assign({},p,{note}));
+ });
+ finder=res; limit=24; curCat="todos";
+ document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c==="todos"));
+ const veh=[b,m,y||""].filter(Boolean).join(" ");
+ el("fRes").innerHTML = res.length
+  ? `<b>${res.length} producto${res.length===1?"":"s"} para ${veh}.</b> <a href="#" onclick="setCat('todos');return false" style="text-decoration:underline">Ver todo el catálogo</a> · <a href="https://wa.me/${WA}?text=${encodeURIComponent('Hola Carvan, tengo un '+veh+'. ¿Qué tienen para mi vehículo?')}" target="_blank" style="text-decoration:underline;font-weight:600">Confirmar compatibilidad por WhatsApp →</a>`
+  : `<b>No hay productos publicados para ${veh}.</b> Igual podemos fabricarlo o conseguirlo: <a href="https://wa.me/${WA}?text=${encodeURIComponent('Hola Carvan, tengo un '+veh+'. ¿Qué tienen para mi vehículo?')}" target="_blank" style="text-decoration:underline;font-weight:600">consulta por WhatsApp →</a>`;
+ render();
+ document.getElementById("tienda").scrollIntoView({behavior:"smooth"});
+}
+function fillModels(){
+ const b=el("fBrand").value, dl=el("fModels"); dl.innerHTML=""; el("fModel").value="";
+ if(!b) return;
+ const set=new Set();
+ PRODUCTS.forEach(p=>{const h=findBrand(p.n,b); if(h){const mo=extractModel(p.n,h); if(mo) set.add(mo.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()));}});
+ const arr=[...set].sort((a,c)=>a.localeCompare(c,"es",{numeric:true}));
+ dl.innerHTML=arr.map(x=>`<option value="${x}">`).join("");
+ el("fModel").placeholder = arr.length? "Modelo (ej: "+arr[0]+")" : "Modelo";
+}
+function openProd(id){
+ const p = PRODUCTS.find(x=>x.id===id);
+ el("mbox").innerHTML = `<button class="x" onclick="closeAll()">✕</button><div class="pd">
+  <div class="img${p.img?' ph':''}">${pic(p)}</div>
+  <div class="info"><span class="tag">${CATS[p.cat]}</span><h2>${p.name}</h2>
+  <div style="font-size:20px">${priceHTML(p)}</div><small style="color:var(--muted)">Precio IVA incluido${p.from?'. Varía según modelo de vehículo':''}.</small>
+  <button class="btn btn-y" style="justify-content:center" onclick="add(${p.id});closeAll()">${p.price!=null?'Comprar':'Agregar y cotizar'}</button>
+  <ul class="trust2">
+   <li>🔧 Instalación incluida en la Región Metropolitana</li>
+   <li>${p.rm?'📍 <b>Solo con instalación en nuestro taller</b> (RM). No se despacha a regiones.':'🚚 Despacho a todo Chile: el costo se calcula en el carro según tu comuna.'}</li>
+   <li>🛡️ Garantía legal de 6 meses: reparación, cambio o devolución</li>
+   <li>💳 Paga con Mercado Pago o Webpay</li>
+  </ul>
+  <a class="btn btn-o" style="justify-content:center" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola Carvan, me interesa: '+p.name+'. ¿Le sirve a mi vehículo?')}">¿Dudas? Pregunta por WhatsApp</a>
+  ${p.desc?`<p>${p.desc}</p>`:""}
+  ${p.feat&&p.feat.length?`<ul>${p.feat.map(f=>`<li>${f}</li>`).join("")}</ul>`:""}${p.cat!=="offroad"?`<a href="${p.wpid?"https://carvan.cl/?p="+p.wpid:"https://carvan.cl/?s="+encodeURIComponent(p.name)+"&post_type=product"}" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;color:var(--muted)">Ver esta ficha en carvan.cl hoy</a>`:""}
+  </div></div>`;
+ el("modal").classList.add("on");
+}
+function openPost(id){
+ const p = POSTS.find(x=>x.id===id);
+ el("mbox").innerHTML = `<button class="x" onclick="closeAll()">✕</button><div class="article">${ARTICLE[id] || `<span class="tag">${p.date}</span><h2>${p.title}</h2><p>${p.ex}</p><p style="color:var(--muted)"><i>Artículo de ejemplo: el texto completo se escribe con el equipo de Carvan.</i></p>`}</div>`;
+ el("modal").classList.add("on");
+}
+function add(id){
+ const it = cart.find(c=>c.id===id);
+ it? it.q++ : cart.push({id,q:1});
+ updCart(); toast("Agregado al carro ✓");
+}
+function chg(id,d){
+ const it = cart.find(c=>c.id===id); if(!it)return;
+ it.q+=d; if(it.q<=0) cart=cart.filter(c=>c.id!==id);
+ updCart();
+}
+function updCart(){
+ el("cartCount").textContent = cart.reduce((a,c)=>a+c.q,0);
+ el("items").innerHTML = cart.length? cart.map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return `
+  <div class="ci"><div class="th">${pic(p)}</div><div class="n">${p.name}<br><small style="color:var(--muted)">${p.from?'Desde ':''}${fmt(p.price)}</small></div>
+  <div class="qty"><button onclick="chg(${c.id},-1)">–</button><b>${c.q}</b><button onclick="chg(${c.id},1)">+</button></div></div>`}).join("")
+  : `<div class="empty">Tu carro está vacío</div>`;
+ const known=cart.filter(c=>PRODUCTS.find(x=>x.id===c.id).price!=null);
+ const tot=known.reduce((a,c)=>a+PRODUCTS.find(x=>x.id===c.id).price*c.q,0);
+ el("rmNote").classList.toggle("hide", !cart.some(c=>PRODUCTS.find(x=>x.id===c.id).rm));
+ el("total").innerHTML = cart.length? `Total referencial: <b>${money(tot)}</b>${known.length<cart.length?' + productos por cotizar':''}`:'';
+}
+function toggleDf(){
+ el("agenda").classList.toggle("hide", el("kShip").value!=="taller");
+ el("factura").classList.toggle("hide", el("kDoc").value!=="factura");
+}
+function rutOk(r){r=(r||"").replace(/[^0-9kK]/g,"").toUpperCase(); if(r.length<8)return false; const dv=r.slice(-1),n=r.slice(0,-1); let s=0,m=2; for(let i=n.length-1;i>=0;i--){s+=+n[i]*m;m=m===7?2:m+1;} const x=11-(s%11); return dv===(x===11?"0":x===10?"K":String(x));}
+function checkout(){
+ if(!cart.length){toast("Agrega productos primero");return;}
+ const lines = cart.map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return `• ${c.q} x ${p.name}${p.price!=null?' ('+(p.from?'desde ':'')+money(p.price)+')':''}`}).join("\n");
+ const rm = cart.some(c=>PRODUCTS.find(x=>x.id===c.id).rm);
+ if(rm && el("kShip").value!=="taller"){toast("Hay productos solo con instalación en taller");el("kShip").value="taller";toggleDf();return;}
+ if(el("kDoc").value==="factura" && (!rutOk(el("kRut").value)||!el("kRazon").value.trim())){toast("Para factura: RUT válido y razón social");return;}
+ const ent = el("kShip").value==="taller" ? `Instalación en taller: ${el("kFecha").value||"día por confirmar"}, ${el("kBloque").value}` : "Despacho a domicilio";
+ const doc = el("kDoc").value==="factura" ? `Factura a ${el("kRazon").value} (RUT ${el("kRut").value})` : "Boleta";
+ const msg = `Hola Carvan, quiero hacer este pedido:\n${lines}\n\nNombre: ${el("kName").value||"-"}\nVehículo: ${el("kCar").value||"-"}\nEntrega: ${ent}\nDocumento: ${doc}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+function sendForm(e){
+ e.preventDefault();
+ const msg = `Hola Carvan, quiero cotizar: ${el("cTopic").value}\nNombre: ${el("cName").value}\nTeléfono: ${el("cPhone").value}\nVehículo: ${el("cCar").value||"-"}\n${el("cMsg").value}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+function pre(t){ const s=el("cTopic"); [...s.options].forEach(o=>{if(o.text===t)s.value=t}); }
+function openCart(){el("drawer").classList.add("on");el("ov").classList.add("on")}
+function closeAll(){el("drawer").classList.remove("on");el("ov").classList.remove("on");el("modal").classList.remove("on")}
+function toast(t){const x=el("toast");x.textContent=t;x.classList.add("on");setTimeout(()=>x.classList.remove("on"),1800)}
+
+el("fBrand").insertAdjacentHTML("beforeend",BRANDS.map(b=>`<option>${b}</option>`).join(""));
+el("brands").innerHTML = BRANDS.map(b=>`<span>${b}</span>`).join("");
+el("posts").innerHTML = POSTS.map(p=>`<article class="post" onclick="openPost('${p.id}')"><div class="cover">${ill(p.cat)}${real(p.img,"")}</div><div class="b"><div class="meta">${p.date}</div><h3>${p.title}</h3><p>${p.ex}</p></div></article>`).join("");
+if(innerWidth<900) el("nosGrid").style.gridTemplateColumns="1fr";
+buildFilters(); render(); updCart();
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+</script>
+</body>
+</html>
